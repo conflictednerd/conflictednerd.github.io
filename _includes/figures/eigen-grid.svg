@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 530 285" width="530" height="285" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="eigen-grid-title">
+<title id="eigen-grid-title">The same matrix carrying the standard grid, and carrying a grid drawn along its eigenvectors.</title>
+<style>
+.eigen-map { animation: eigen-map 10s ease-in-out infinite; }
+@keyframes eigen-map { 0%, 14% { transform: scale(1, 1); } 46%, 86% { transform: scale(1.5, 0.75); } 100% { transform: scale(1, 1); } }
+@media (prefers-reduced-motion: reduce) { .eigen-map { animation: none; transform: scale(1.5, 0.75); } }
+</style>
+<clipPath id="eigen-clip-standard"><rect x="5" y="5" width="240" height="240" rx="3"/></clipPath>
+<g clip-path="url(#eigen-clip-standard)">
+<g transform="translate(125 125) scale(37.5 -37.5)"><g transform="matrix(1 0.5 1 -1 0 0)">
+<g transform="matrix(0.666667 0.333333 0.666667 -0.666667 0 0)">
+<g opacity="0.9">
+<path d="M-9 -12 L-9 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 -9 L12 -9" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M-8 -12 L-8 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 -8 L12 -8" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M-7 -12 L-7 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 -7 L12 -7" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M-6 -12 L-6 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 -6 L12 -6" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M-5 -12 L-5 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 -5 L12 -5" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M-4 -12 L-4 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 -4 L12 -4" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M-3 -12 L-3 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 -3 L12 -3" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M-2 -12 L-2 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 -2 L12 -2" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M-1 -12 L-1 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 -1 L12 -1" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M1 -12 L1 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 1 L12 1" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M2 -12 L2 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 2 L12 2" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M3 -12 L3 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 3 L12 3" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M4 -12 L4 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 4 L12 4" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M5 -12 L5 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 5 L12 5" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M6 -12 L6 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 6 L12 6" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M7 -12 L7 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 7 L12 7" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M8 -12 L8 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 8 L12 8" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M9 -12 L9 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 9 L12 9" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+</g>
+<path d="M0 0 L1 0 L1 1 L0 1 Z" style="stroke:var(--mute)" stroke-width="1" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/>
+<g opacity="0.45">
+<path d="M0 0 L1 2" style="stroke:var(--mute)" stroke-width="1.8" vector-effect="non-scaling-stroke"/>
+<path d="M1 2 h0" style="stroke:var(--mute)" stroke-width="8" vector-effect="non-scaling-stroke"/>
+</g>
+</g></g></g>
+<g transform="translate(125 125) scale(37.5 -37.5)"><g transform="matrix(1 0.5 1 -1 0 0)">
+<g class="eigen-map">
+<g transform="matrix(0.666667 0.333333 0.666667 -0.666667 0 0)">
+<g opacity="0.5">
+<path d="M-9 -12 L-9 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 -9 L12 -9" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M-8 -12 L-8 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 -8 L12 -8" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M-7 -12 L-7 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 -7 L12 -7" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M-6 -12 L-6 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 -6 L12 -6" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M-5 -12 L-5 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 -5 L12 -5" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M-4 -12 L-4 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 -4 L12 -4" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M-3 -12 L-3 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 -3 L12 -3" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M-2 -12 L-2 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 -2 L12 -2" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M-1 -12 L-1 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 -1 L12 -1" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M1 -12 L1 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 1 L12 1" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M2 -12 L2 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 2 L12 2" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M3 -12 L3 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 3 L12 3" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M4 -12 L4 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 4 L12 4" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M5 -12 L5 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 5 L12 5" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M6 -12 L6 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 6 L12 6" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M7 -12 L7 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 7 L12 7" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M8 -12 L8 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 8 L12 8" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M9 -12 L9 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 9 L12 9" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+</g>
+<path d="M0 0 L1 0 L1 1 L0 1 Z" style="fill:currentColor;fill-opacity:0.12;stroke:currentColor" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
+<path d="M0 -12 L0 12" style="stroke:var(--mute)" stroke-width="1.3" vector-effect="non-scaling-stroke"/>
+<path d="M-12 0 L12 0" style="stroke:var(--mute)" stroke-width="1.3" vector-effect="non-scaling-stroke"/>
+<g opacity="1">
+<path d="M0 0 L1 2" style="stroke:currentColor" stroke-width="1.8" vector-effect="non-scaling-stroke"/>
+<path d="M1 2 h0" style="stroke:currentColor" stroke-width="8" vector-effect="non-scaling-stroke"/>
+</g>
+</g></g></g></g>
+</g>
+<rect x="5" y="5" width="240" height="240" rx="3" style="stroke:var(--rule)"/>
+<clipPath id="eigen-clip-eigen"><rect x="285" y="5" width="240" height="240" rx="3"/></clipPath>
+<g clip-path="url(#eigen-clip-eigen)">
+<g transform="translate(405 125) scale(37.5 -37.5)"><g transform="matrix(1 0.5 1 -1 0 0)">
+<g transform="matrix(1 0 0 1 0 0)">
+<g opacity="0.9">
+<path d="M-9 -12 L-9 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 -9 L12 -9" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M-8 -12 L-8 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 -8 L12 -8" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M-7 -12 L-7 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 -7 L12 -7" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M-6 -12 L-6 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 -6 L12 -6" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M-5 -12 L-5 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 -5 L12 -5" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M-4 -12 L-4 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 -4 L12 -4" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M-3 -12 L-3 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 -3 L12 -3" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M-2 -12 L-2 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 -2 L12 -2" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M-1 -12 L-1 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 -1 L12 -1" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M1 -12 L1 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 1 L12 1" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M2 -12 L2 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 2 L12 2" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M3 -12 L3 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 3 L12 3" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M4 -12 L4 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 4 L12 4" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M5 -12 L5 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 5 L12 5" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M6 -12 L6 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 6 L12 6" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M7 -12 L7 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 7 L12 7" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M8 -12 L8 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 8 L12 8" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M9 -12 L9 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 9 L12 9" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+</g>
+<path d="M0 0 L1 0 L1 1 L0 1 Z" style="stroke:var(--mute)" stroke-width="1" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/>
+<g opacity="0.45">
+<path d="M0 0 L2 -1" style="stroke:var(--mute)" stroke-width="1.8" vector-effect="non-scaling-stroke"/>
+<path d="M2 -1 h0" style="stroke:var(--mute)" stroke-width="8" vector-effect="non-scaling-stroke"/>
+</g>
+</g></g></g>
+<g transform="translate(405 125) scale(37.5 -37.5)"><g transform="matrix(1 0.5 1 -1 0 0)">
+<g class="eigen-map">
+<g transform="matrix(1 0 0 1 0 0)">
+<g opacity="0.5">
+<path d="M-9 -12 L-9 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 -9 L12 -9" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M-8 -12 L-8 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 -8 L12 -8" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M-7 -12 L-7 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 -7 L12 -7" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M-6 -12 L-6 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 -6 L12 -6" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M-5 -12 L-5 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 -5 L12 -5" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M-4 -12 L-4 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 -4 L12 -4" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M-3 -12 L-3 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 -3 L12 -3" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M-2 -12 L-2 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 -2 L12 -2" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M-1 -12 L-1 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 -1 L12 -1" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M1 -12 L1 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 1 L12 1" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M2 -12 L2 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 2 L12 2" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M3 -12 L3 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 3 L12 3" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M4 -12 L4 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 4 L12 4" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M5 -12 L5 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 5 L12 5" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M6 -12 L6 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 6 L12 6" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M7 -12 L7 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 7 L12 7" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M8 -12 L8 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 8 L12 8" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M9 -12 L9 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M-12 9 L12 9" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+</g>
+<path d="M0 0 L1 0 L1 1 L0 1 Z" style="fill:currentColor;fill-opacity:0.12;stroke:currentColor" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
+<path d="M0 -12 L0 12" style="stroke:var(--rubric)" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
+<path d="M-12 0 L12 0" style="stroke:var(--rubric)" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
+<g opacity="1">
+<path d="M0 0 L2 -1" style="stroke:currentColor" stroke-width="1.8" vector-effect="non-scaling-stroke"/>
+<path d="M2 -1 h0" style="stroke:currentColor" stroke-width="8" vector-effect="non-scaling-stroke"/>
+</g>
+</g></g></g></g>
+</g>
+<rect x="285" y="5" width="240" height="240" rx="3" style="stroke:var(--rule)"/>
+<text x="517.0" y="90.0" text-anchor="end" font-size="16" style="fill:var(--rubric);stroke:var(--paper);stroke-width:5px;paint-order:stroke">× 3/2</text>
+<text x="493.0" y="237.0" text-anchor="end" font-size="16" style="fill:var(--rubric);stroke:var(--paper);stroke-width:5px;paint-order:stroke">× 3/4</text>
+<text x="125.0" y="271.0" text-anchor="middle" font-size="16" font-style="italic" style="fill:var(--mute);stroke:none">the standard grid</text>
+<text x="405.0" y="271.0" text-anchor="middle" font-size="16" font-style="italic" style="fill:var(--mute);stroke:none">a grid along the eigenvectors</text>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 300" width="460" height="300" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="collision-title">
+<title id="collision-title">Two invariant lines close onto each other; the difference of their eigenvectors, divided by the gap, stays where it is.</title>
+<style>
+.collision-squeeze { animation: collision-squeeze 9s ease-in-out infinite; }
+.collision-q2 { animation: collision-q2 9s ease-in-out infinite; }
+@keyframes collision-squeeze { 0%, 10% { transform: scale(1, 1); } 55%, 86% { transform: scale(1, 0); } 100% { transform: scale(1, 1); } }
+@keyframes collision-q2 { 0%, 10% { transform: translateY(0); } 55%, 86% { transform: translateY(120px); } 100% { transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .collision-squeeze, .collision-q2 { animation: none; } }
+</style>
+<clipPath id="collision-clip"><rect x="18" y="26" width="424" height="262"/></clipPath>
+<g clip-path="url(#collision-clip)"><g transform="translate(128 214) scale(120 -120)"><g class="collision-squeeze">
+<path d="M-0.9 -0.9 L2.5 2.5" style="stroke:var(--rubric)" stroke-width="1.4" vector-effect="non-scaling-stroke"/>
+<path d="M1 0 L1 1" style="stroke:var(--rubric)" stroke-width="7" vector-effect="non-scaling-stroke" opacity="0.3" stroke-linecap="butt"/>
+<path d="M1 1 L1 1" style="stroke:currentColor" stroke-width="8" vector-effect="non-scaling-stroke"/>
+</g></g></g>
+<path d="M20.0,214.0 L428.0,214.0" style="stroke:var(--rubric)" stroke-width="1.4"/>
+<path d="M248.0,214.0 L248.0,104.0" style="stroke:currentColor" stroke-width="1.8"/><path d="M248.0,94.0 L251.6,104.0 L244.4,104.0 Z" style="fill:currentColor"/>
+<circle cx="248.0" cy="214.0" r="4" style="fill:currentColor"/>
+<text x="237.0" y="236.0" text-anchor="end" font-size="19" font-style="italic" style="fill:currentColor;stroke:none">q<tspan dy="4" font-size="68%" font-style="normal">1</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="260.0" y="114.0" text-anchor="start" font-size="19" font-style="italic" style="fill:currentColor;stroke:var(--paper);stroke-width:5px;paint-order:stroke" class="collision-q2">q<tspan dy="4" font-size="68%" font-style="normal">2</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="235.0" y="110.0" text-anchor="end" font-size="19" font-style="italic" style="fill:currentColor;stroke:var(--paper);stroke-width:5px;paint-order:stroke">(q<tspan dy="4" font-size="68%" font-style="normal">2</tspan><tspan dy="-4">&#8203;</tspan> − q<tspan dy="4" font-size="68%" font-style="normal">1</tspan><tspan dy="-4">&#8203;</tspan>) / ε</text>
+</svg>

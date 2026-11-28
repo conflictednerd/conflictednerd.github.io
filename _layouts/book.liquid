@@ -35,6 +35,8 @@
     {% if layout.prose or page.prose %}
       <link rel="stylesheet" href="{{ '/assets/book/prose.css' | relative_url | bust_file_cache }}">
     {% endif %}
+    {% comment %} book.js comes before MathJax, so that margin notes are in place before the mathematics in them is typeset. {% endcomment %}
+    <script defer src="{{ '/assets/book/book.js' | relative_url | bust_file_cache }}"></script>
     {% if page.math %}
       <script>
         window.MathJax = {
@@ -68,6 +70,5 @@
       {{ content }}
       {% include book/colophon.liquid %}
     </div>
-    <script defer src="{{ '/assets/book/book.js' | relative_url | bust_file_cache }}"></script>
   </body>
 </html>

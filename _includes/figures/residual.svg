@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 290" width="440" height="290" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="residual-title">
+<title id="residual-title">A Jordan block stretches the eigenvector q1, and stretches the vector v and then pushes it along q1.</title>
+<path d="M43.6,232.0 L407.6,232.0" style="stroke:var(--rubric)" stroke-width="1.4"/>
+<path d="M262.0,232.0 L309.0,232.0" style="stroke:var(--mute)" stroke-width="1.6"/><path d="M318.0,232.0 L309.0,235.2 L309.0,228.8 Z" style="fill:var(--mute)"/>
+<path d="M150.0,232.0 L252.0,232.0" style="stroke:currentColor" stroke-width="1.8"/><path d="M262.0,232.0 L252.0,235.6 L252.0,228.4 Z" style="fill:currentColor"/>
+<text x="258.0" y="256.0" text-anchor="end" font-size="19" font-style="italic" style="fill:currentColor;stroke:none">q<tspan dy="4" font-size="68%" font-style="normal">1</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="318.0" y="256.0" text-anchor="middle" font-size="19" font-style="italic" style="fill:currentColor;stroke:none">Aq<tspan dy="4" font-size="68%" font-style="normal">1</tspan><tspan dy="-4">&#8203;</tspan> = λq<tspan dy="4" font-size="68%" font-style="normal">1</tspan><tspan dy="-4">&#8203;</tspan></text>
+<path d="M150.0,120.0 L150.0,73.0" style="stroke:var(--mute)" stroke-width="1.6"/><path d="M150.0,64.0 L153.2,73.0 L146.8,73.0 Z" style="fill:var(--mute)"/>
+<path d="M150.0,232.0 L150.0,130.0" style="stroke:currentColor" stroke-width="1.8"/><path d="M150.0,120.0 L153.6,130.0 L146.4,130.0 Z" style="fill:currentColor"/>
+<path d="M150.0,64.0 L252.0,64.0" style="stroke:var(--rubric)" stroke-width="1.8"/><path d="M262.0,64.0 L252.0,67.6 L252.0,60.4 Z" style="fill:var(--rubric)"/>
+<path d="M150.0,232.0 L256.5,72.3" style="stroke:currentColor" stroke-width="1.8"/><path d="M262.0,64.0 L259.4,74.3 L253.5,70.3 Z" style="fill:currentColor"/>
+<circle cx="150.0" cy="232.0" r="3" style="fill:currentColor"/>
+<text x="140.0" y="134.0" text-anchor="end" font-size="19" font-style="italic" style="fill:currentColor;stroke:none">v</text>
+<text x="140.0" y="76.0" text-anchor="end" font-size="19" font-style="italic" style="fill:var(--mute);stroke:none">λv</text>
+<text x="206.0" y="54.0" text-anchor="middle" font-size="19" font-style="italic" style="fill:var(--rubric);stroke:none">+ q<tspan dy="4" font-size="68%" font-style="normal">1</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="274.0" y="70.0" text-anchor="start" font-size="19" font-style="italic" style="fill:currentColor;stroke:none">Av = λv + q<tspan dy="4" font-size="68%" font-style="normal">1</tspan><tspan dy="-4">&#8203;</tspan></text>
+</svg>

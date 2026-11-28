@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 524 252" width="524" height="252" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="chain-action-title">
+<title id="chain-action-title">The image of each vector of a chain: a multiple of itself, plus one copy of the vector on the rung below. Only the bottom vector is sent to a multiple of itself.</title>
+<path d="M44.0,233.0 L510.0,233.0" style="stroke:var(--rule)" stroke-width="1"/>
+<text x="36.0" y="228.0" text-anchor="end" font-size="19" font-style="italic" style="fill:currentColor;stroke:none">v<tspan dy="4" font-size="68%" font-style="normal">1</tspan><tspan dy="-4">&#8203;</tspan></text>
+<path d="M44.0,183.0 L510.0,183.0" style="stroke:var(--rule)" stroke-width="1"/>
+<text x="36.0" y="178.0" text-anchor="end" font-size="19" font-style="italic" style="fill:currentColor;stroke:none">v<tspan dy="4" font-size="68%" font-style="normal">2</tspan><tspan dy="-4">&#8203;</tspan></text>
+<path d="M44.0,133.0 L510.0,133.0" style="stroke:var(--rule)" stroke-width="1"/>
+<text x="36.0" y="128.0" text-anchor="end" font-size="19" font-style="italic" style="fill:currentColor;stroke:none">v<tspan dy="4" font-size="68%" font-style="normal">3</tspan><tspan dy="-4">&#8203;</tspan></text>
+<path d="M44.0,83.0 L510.0,83.0" style="stroke:var(--rule)" stroke-width="1"/>
+<text x="36.0" y="78.0" text-anchor="end" font-size="19" font-style="italic" style="fill:currentColor;stroke:none">v<tspan dy="4" font-size="68%" font-style="normal">4</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="52.0" y="38.0" text-anchor="start" font-size="17" font-style="italic" style="fill:var(--mute);stroke:none">Av<tspan dy="4" font-size="68%" font-style="normal">1</tspan><tspan dy="-4">&#8203;</tspan></text>
+<rect x="52.0" y="215.0" width="54.0" height="14" style="fill:currentColor;fill-opacity:0.8"/>
+<text x="113.0" y="228.0" text-anchor="start" font-size="16" font-style="italic" style="fill:currentColor;stroke:none">λv<tspan dy="4" font-size="68%" font-style="normal">1</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="170.0" y="38.0" text-anchor="start" font-size="17" font-style="italic" style="fill:var(--mute);stroke:none">Av<tspan dy="4" font-size="68%" font-style="normal">2</tspan><tspan dy="-4">&#8203;</tspan></text>
+<rect x="170.0" y="165.0" width="54.0" height="14" style="fill:currentColor;fill-opacity:0.8"/>
+<text x="231.0" y="178.0" text-anchor="start" font-size="16" font-style="italic" style="fill:currentColor;stroke:none">λv<tspan dy="4" font-size="68%" font-style="normal">2</tspan><tspan dy="-4">&#8203;</tspan></text>
+<rect x="170.0" y="215.0" width="36.0" height="14" style="fill:var(--rubric);fill-opacity:0.75"/>
+<text x="213.0" y="228.0" text-anchor="start" font-size="16" font-style="italic" style="fill:var(--rubric);stroke:none">+ v<tspan dy="4" font-size="68%" font-style="normal">1</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="288.0" y="38.0" text-anchor="start" font-size="17" font-style="italic" style="fill:var(--mute);stroke:none">Av<tspan dy="4" font-size="68%" font-style="normal">3</tspan><tspan dy="-4">&#8203;</tspan></text>
+<rect x="288.0" y="115.0" width="54.0" height="14" style="fill:currentColor;fill-opacity:0.8"/>
+<text x="349.0" y="128.0" text-anchor="start" font-size="16" font-style="italic" style="fill:currentColor;stroke:none">λv<tspan dy="4" font-size="68%" font-style="normal">3</tspan><tspan dy="-4">&#8203;</tspan></text>
+<rect x="288.0" y="165.0" width="36.0" height="14" style="fill:var(--rubric);fill-opacity:0.75"/>
+<text x="331.0" y="178.0" text-anchor="start" font-size="16" font-style="italic" style="fill:var(--rubric);stroke:none">+ v<tspan dy="4" font-size="68%" font-style="normal">2</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="406.0" y="38.0" text-anchor="start" font-size="17" font-style="italic" style="fill:var(--mute);stroke:none">Av<tspan dy="4" font-size="68%" font-style="normal">4</tspan><tspan dy="-4">&#8203;</tspan></text>
+<rect x="406.0" y="65.0" width="54.0" height="14" style="fill:currentColor;fill-opacity:0.8"/>
+<text x="467.0" y="78.0" text-anchor="start" font-size="16" font-style="italic" style="fill:currentColor;stroke:none">λv<tspan dy="4" font-size="68%" font-style="normal">4</tspan><tspan dy="-4">&#8203;</tspan></text>
+<rect x="406.0" y="115.0" width="36.0" height="14" style="fill:var(--rubric);fill-opacity:0.75"/>
+<text x="449.0" y="128.0" text-anchor="start" font-size="16" font-style="italic" style="fill:var(--rubric);stroke:none">+ v<tspan dy="4" font-size="68%" font-style="normal">3</tspan><tspan dy="-4">&#8203;</tspan></text>
+</svg>

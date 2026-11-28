@@ -2,7 +2,7 @@
 layout: book
 prose: true
 ---
-{% comment %} A note (blog post): head, text column with an optional contents list in the margin, and links to the neighbouring notes. {% endcomment %}
+{% comment %} A note (blog post): head, an optional line of contents, the text column (its footnotes are shown in the margin), and links to the neighbouring notes. {% endcomment %}
 {% assign year = page.date | date: '%Y' %}
 <main id="top">
   <header class="title doc-head">
@@ -28,13 +28,25 @@ prose: true
   <article class="sec" data-title="{{ page.title | escape }}">
     <div class="body">
       {% if page.toc %}
-        <nav class="mn note doc-toc" aria-label="Contents">
+        <nav class="note doc-toc" aria-label="Contents">
           <span class="sc">Contents</span>
           {{ content | toc_only }}
         </nav>
       {% endif %}
       <div class="article">
         {{ content }}
+        {% comment %} A note that sets `cite: <key>` in its front matter ends with a BibTeX entry under that key. {% endcomment %}
+        {% if page.cite %}
+          <h2 id="citation">Citation</h2>
+          <p>If you would like to cite this note, you can use the following entry.</p>
+<pre><code>@misc{ {{- page.cite -}} ,
+  author = { {{- site.last_name }}, {{ site.first_name -}} },
+  title  = { {{- page.title -}} },
+  year   = { {{- page.date | date: '%Y' -}} },
+  month  = { {{- page.date | date: '%B' -}} },
+  url    = { {{- page.url | absolute_url -}} }
+}</code></pre>
+        {% endif %}
       </div>
     </div>
   </article>
