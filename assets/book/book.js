@@ -3,6 +3,7 @@
  *   2. the running head (current section and reading progress)
  *   3. the notes list (summary of the hovered note in the margin)
  *   4. the busy beaver machine beside the guest lecture
+ *   5. margin notes (footnotes shown beside the place where they are cited)
  */
 
 /* ---------- 1. Light / dark ---------- */
@@ -196,4 +197,20 @@
     reset();
     show();
   });
+})();
+
+/* ---------- 5. Margin notes ---------- */
+// A note's footnotes are written in Markdown ([^name]) and end up in a list at the end of the text.
+// Here each one is also copied into the margin, right after the number that cites it. The stylesheet
+// (prose.css) shows the margin copies on wide screens and the list at the end on narrow ones.
+(() => {
+  const citations = document.querySelectorAll(".article a.footnote");
+  citations.forEach((citation) => {
+    const footnote = document.getElementById(citation.hash.slice(1));
+    const note = document.createElement("span");
+    note.className = "mn note sidenote";
+    note.innerHTML = `<span class="sc">${citation.textContent}</span>` + footnote.innerHTML;
+    citation.parentNode.after(note); // the parent is the <sup> that holds the number
+  });
+  if (citations.length) document.querySelector(".article").classList.add("has-sidenotes");
 })();

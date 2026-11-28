@@ -1,4 +1,818 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://conflictednerd.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://conflictednerd.github.io/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-11-18T06:37:35+00:00</updated><id>https://conflictednerd.github.io/feed.xml</id><title type="html">Saeed Hedayatian</title><subtitle>PhD candidate in Computer Science at University of Southern California</subtitle><entry><title type="html">Variational Inference</title><link href="https://conflictednerd.github.io/blog/2023/Variational-Inference/" rel="alternate" type="text/html" title="Variational Inference" /><published>2023-03-07T01:19:15+00:00</published><updated>2023-03-07T01:19:15+00:00</updated><id>https://conflictednerd.github.io/blog/2023/Variational-Inference</id><content type="html" xml:base="https://conflictednerd.github.io/blog/2023/Variational-Inference/"><![CDATA[<h2 id="preliminaries">Preliminaries</h2>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://conflictednerd.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://conflictednerd.github.io/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-11-28T12:24:03+00:00</updated><id>https://conflictednerd.github.io/feed.xml</id><title type="html">Saeed Hedayatian</title><subtitle>PhD candidate in Computer Science at University of Southern California</subtitle><entry><title type="html">Invariant Subspace Decomposition</title><link href="https://conflictednerd.github.io/blog/2026/Invariant-Subspace-Decomposition/" rel="alternate" type="text/html" title="Invariant Subspace Decomposition" /><published>2026-11-28T04:00:00+00:00</published><updated>2026-11-28T04:00:00+00:00</updated><id>https://conflictednerd.github.io/blog/2026/Invariant-Subspace-Decomposition</id><content type="html" xml:base="https://conflictednerd.github.io/blog/2026/Invariant-Subspace-Decomposition/"><![CDATA[<p>Consider a linear operator $A$ on an $n$ dimensional space<sup id="fnref:operator"><a href="#fn:operator" class="footnote" rel="footnote" role="doc-noteref">1</a></sup>. We can write it down as an $n \times n$ matrix. How should we think about the action of $A$ geometrically? A convenient way is to look for subspaces that $A$ maps into themselves. If a vector starts in such a subspace, applying $A$ keeps it there, so we can study $A$ on that subspace alone and not worry about the rest of the space. Such a subspace is called an <em>invariant subspace</em>. Both the eigen decomposition and the Jordan decomposition<sup id="fnref:jordan"><a href="#fn:jordan" class="footnote" rel="footnote" role="doc-noteref">2</a></sup> can be seen as ways of breaking the space down into invariant subspaces, in each of which $A$ has a very simple behavior. This is why I like to call both of them <em>invariant subspace decompositions</em>, and this is the point of view that I will take in this note.</p>
+
+<p>I will first explain the eigen decomposition of diagonalizable matrices and discuss why it gives us a useful way of thinking about linear operators. Then, we will see why and when a matrix is non-diagonalizable, and how the Jordan decomposition gives us a similar way of thinking that is not restricted to diagonalizable matrices. Finally, we will move to infinite dimensions, where the very first step of all of this turns into a famous open problem. Let’s begin!</p>
+
+<h2 id="invariant-subspaces">Invariant Subspaces</h2>
+
+<p>A subspace $S$ is an <strong>invariant subspace</strong> for $A$ if $A$ maps every vector of $S$ to a vector of $S$. More formally,</p>
+
+\[\forall s \in S: \; As \in S.\]
+
+<p>Note that the zero subspace and the whole space are always invariant, so they are not very interesting. We are after the ones in between.</p>
+
+<p>A good example to keep in mind is the rotation of three dimensional space by an angle $\theta$ about the $z$ axis. It has two invariant subspaces that are easy to spot:</p>
+
+<ul>
+  <li>The $z$ axis. A vector on the axis is not moved at all.</li>
+  <li>The $xy$ plane. A vector in this plane is turned by $\theta$, but it stays on the plane.</li>
+</ul>
+
+<p>These two subspaces are enough to describe the rotation completely. Every vector $v$ can be written uniquely as $v = u + w$, where $u$ is on the axis and $w$ is on the plane. (When this is the case, we say that the space is the <strong>direct sum</strong> of the two subspaces.) The rotation leaves $u$ alone and turns $w$, and what it does to one of them has nothing to do with the other.</p>
+
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="65 30 420 296" width="420" height="296" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="rotation-title">
+<title id="rotation-title">A rotation about an axis: the part of a vector on the axis stays, the part in the plane is turned.</title>
+<ellipse cx="250" cy="236" rx="150" ry="56.2" style="fill:var(--wash);stroke:var(--rule)" />
+<path d="M250.0,236.0 L250.0,292.2" style="stroke:var(--rubric)" stroke-width="1" stroke-dasharray="2 4" opacity="0.6" />
+<path d="M250.0,292.2 L250.0,314.4" style="stroke:var(--rubric)" stroke-width="1" />
+<path d="M250.0,103.9 L250.0,46.9" style="stroke:var(--rubric)" stroke-width="1" />
+<path d="M250.0,236.0 L151.1,253.3" style="stroke:var(--mute)" stroke-width="1.3" /><path d="M141.2,255.0 L150.5,249.7 L151.7,256.8 Z" style="fill:var(--mute)" />
+<path d="M250.0,236.0 L318.0,266.4" style="stroke:var(--mute)" stroke-width="1.3" /><path d="M327.1,270.4 L316.5,269.6 L319.5,263.1 Z" style="fill:var(--mute)" />
+<path d="M201.1,244.5 L202.2,245.4 L203.4,246.2 L204.6,247.0 L206.0,247.7 L207.5,248.5 L209.1,249.2 L210.7,249.9 L212.5,250.6 L214.3,251.2 L216.2,251.8 L218.2,252.3 L220.2,252.9 L222.3,253.4 L224.4,253.8 L226.6,254.2 L228.9,254.6 L231.2,255.0 L233.5,255.3 L235.9,255.5 L238.3,255.7 L240.7,255.9 L243.2,256.1 L245.6,256.2 L248.1,256.2 L250.6,256.2 L253.1,256.2 L255.5,256.1 L258.0,256.0 L260.4,255.8 L262.8,255.6 L265.2,255.4 L267.6,255.1 L269.9,254.8 L272.2,254.4 L274.4,254.0 L276.6,253.6 L278.7,253.1 L280.8,252.6 L282.8,252.1 L284.7,251.5" style="stroke:var(--mute)" stroke-width="1.1" />
+<path d="M284.7,251.5 L277.8,256.5 L276.2,250.9 Z" style="fill:var(--mute)" />
+<path d="M141.2,122.9 L141.2,255.0" style="stroke:var(--mute)" stroke-width="1" stroke-dasharray="3 4" />
+<path d="M327.1,138.3 L327.1,270.4" style="stroke:var(--mute)" stroke-width="1" stroke-dasharray="3 4" />
+<path d="M141.2,122.9 L250.0,103.9" style="stroke:var(--mute)" stroke-width="1" stroke-dasharray="3 4" />
+<path d="M327.1,138.3 L250.0,103.9" style="stroke:var(--mute)" stroke-width="1" stroke-dasharray="3 4" />
+<path d="M141.2,122.9 L143.7,124.7 L146.3,126.5 L149.2,128.3 L152.3,130.0 L155.6,131.6 L159.1,133.2 L162.8,134.7 L166.6,136.2 L170.7,137.6 L174.9,138.9 L179.3,140.2 L183.8,141.4 L188.4,142.5 L193.2,143.5 L198.1,144.4 L203.1,145.3 L208.2,146.0 L213.4,146.7 L218.7,147.3 L224.0,147.8 L229.4,148.2 L234.9,148.5 L240.3,148.7 L245.8,148.8 L251.3,148.8 L256.8,148.8 L262.3,148.6 L267.7,148.3 L273.2,148.0 L278.5,147.5 L283.8,147.0 L289.1,146.4 L294.2,145.7 L299.3,144.9 L304.2,144.0 L309.1,143.0 L313.8,141.9 L318.4,140.8 L322.8,139.6 L327.1,138.3" style="stroke:var(--mute)" stroke-width="1" stroke-dasharray="3 4" />
+<path d="M250.0,236.0 L250.0,113.9" style="stroke:var(--rubric)" stroke-width="2.4" /><path d="M250.0,103.9 L253.6,113.9 L246.4,113.9 Z" style="fill:var(--rubric)" />
+<path d="M250.0,236.0 L148.2,130.1" style="stroke:currentColor" stroke-width="1.6" /><path d="M141.2,122.9 L150.8,127.6 L145.6,132.6 Z" style="fill:currentColor" />
+<path d="M250.0,236.0 L320.9,146.2" style="stroke:currentColor" stroke-width="1.6" /><path d="M327.1,138.3 L323.8,148.4 L318.1,143.9 Z" style="fill:currentColor" />
+<circle cx="250.0" cy="236.0" r="2.4" style="fill:currentColor" />
+<text x="133.2" y="117.9" text-anchor="end" font-size="19" font-style="italic" style="fill:currentColor;stroke:none">v</text>
+<text x="335.1" y="135.3" text-anchor="start" font-size="19" font-style="italic" style="fill:currentColor;stroke:none">Av</text>
+<text x="259.0" y="164.5" text-anchor="start" font-size="19" font-style="italic" style="fill:var(--rubric);stroke:none">u</text>
+<text x="133.2" y="267.0" text-anchor="end" font-size="19" font-style="italic" style="fill:var(--mute);stroke:none">w</text>
+<text x="238.3" y="274.7" text-anchor="middle" font-size="16" font-style="italic" style="fill:var(--mute);stroke:none">θ</text>
+<text x="260.0" y="57.9" text-anchor="start" font-size="15" font-style="italic" style="fill:var(--rubric);stroke:none">the axis</text>
+<text x="409.0" y="241.0" text-anchor="start" font-size="15" font-style="italic" style="fill:var(--mute);stroke:none">the plane</text>
+</svg>
+
+<figcaption>A rotation about an axis sends $v = u + w$ to $Av$. The part on the axis, $u$, is left alone. The part in the plane, $w$, is turned.</figcaption>
+</figure>
+
+<p>So instead of one operator on a three dimensional space, we have two simpler ones: the identity on a line, and a rotation of a plane.</p>
+
+<p>This is what makes invariant subspaces interesting. On an invariant subspace we can study $A$ without worrying about what it does to the rest of the space. And if the whole space is a direct sum of invariant subspaces, we can study $A$ one piece at a time.</p>
+
+<p>Let’s make this a bit more concrete. Suppose $S$ is an invariant subspace of $A$ and we pick a basis $\phi_1, \cdots, \phi_d$ for it. Put these vectors side by side as the columns of an $n \times d$ matrix $\Phi$. Each $A\phi_j$ is again in $S$, which means that it is a combination of the $\phi$’s. If we write the coefficients of these combinations in the columns of a small $d \times d$ matrix $B$, we get</p>
+
+\[A\Phi = \Phi B.\]
+
+<p>Think about this equality for a moment. On the left we have the big operator. On the right we have a small one, $B$, which is how $A$ looks from inside $S$ when the $\phi$’s are used as coordinates. Everything that $A$ does to $S$ is recorded in $B$, and nothing outside of $S$ is involved. (For the rotation, taking $S$ to be the $xy$ plane with the basis $(1, 0, 0)$ and $(0, 1, 0)$ gives the usual $2 \times 2$ rotation matrix as $B$.) We will see this equation repeatedly throughout this note. Each time, the only thing that changes is how we choose $S$.</p>
+
+<p>Now suppose that the whole space is a direct sum of invariant subspaces, $V = S_1 \oplus \cdots \oplus S_r$. As before, this means that every vector can be written in exactly one way as a sum of vectors, one from each $S_i$. If we collect a basis for each of them and use all of these vectors together as a basis for $V$, then in this basis $A$ becomes block diagonal, with one block for each subspace:</p>
+
+\[\begin{bmatrix}
+B_1 &amp; &amp; \\
+&amp; \ddots &amp; \\
+&amp; &amp; B_r
+\end{bmatrix}.\]
+
+<p>Each block acts on its own subspace and never interacts with the others. For the rotation example we don’t even need to change the basis. Its matrix in the standard basis is</p>
+
+\[\begin{bmatrix}
+\cos\theta &amp; -\sin\theta &amp; 0 \\
+\sin\theta &amp; \cos\theta &amp; 0 \\
+0 &amp; 0 &amp; 1
+\end{bmatrix},\]
+
+<p>with a $2 \times 2$ block for the plane and a $1 \times 1$ block for the axis.</p>
+
+<p>This gives us a strategy that we’ll pursue: cut the space into invariant subspaces that are as small as possible, and then understand the action of the operator (the block) on each one.</p>
+
+<h2 id="diagonalization">Diagonalization</h2>
+
+<p>In this section and the next we work over the field of complex numbers. So, assume that our vectors and matrices are complex-valued.</p>
+
+<h3 id="preliminaries">Preliminaries</h3>
+
+<p>Let’s start by recalling what eigenvalues and eigenvectors are. A scalar $\lambda$ is an <strong>eigenvalue</strong> of $A$ if there exists a non-zero vector $v$ such that</p>
+
+\[Av = \lambda v.\]
+
+<p>We call $v$ an <strong>eigenvector</strong> corresponding to the eigenvalue $\lambda$. On the line spanned by $v$, the effect of $A$ is very simple: it just multiplies every vector by the scalar $\lambda$. In other words, this line is an invariant subspace, and apart from the zero subspace it is the smallest one imaginable. (This is our equation $A\Phi = \Phi B$ with a single column, where $B$ is just the number $\lambda$.)</p>
+
+<p>The eigenvectors corresponding to an eigenvalue, together with the zero vector, form a linear subspace called the <strong>eigenspace</strong> of that eigenvalue. The dimension of the eigenspace is called the <strong>geometric multiplicity</strong> of that eigenvalue.</p>
+
+<p>Given a linear operator, how can we find its eigenvalues? Starting from the definition, we get</p>
+
+\[Av = \lambda v \iff (A - \lambda I)v = 0 \iff v \in \ker (A - \lambda I).\]
+
+<p>So, for $\lambda$ to be an eigenvalue, the kernel of $A - \lambda I$ must contain a non-zero vector, which happens exactly when $\det (A - \lambda I) = 0$. This determinant is a polynomial of degree $n$ in the variable $\lambda$. It is so widely used that it has a name of its own: it is called the <strong>characteristic polynomial</strong> of $A$, and its roots are precisely the eigenvalues of $A$.</p>
+
+<p>Two points to note here:</p>
+
+<ul>
+  <li>
+    <p>The characteristic polynomial of a real matrix may have complex roots. So the eigenvalues of a real matrix may be complex. A prime example of this is a rotation of the plane by an angle $\theta$. Unless $\theta$ is a multiple of $\pi$, it turns every line through the origin into a different line, so it cannot have a real eigenvector, and you can check that its eigenvalues are $\cos\theta \pm i \sin\theta$.</p>
+
+    <p><strong>An Aside:</strong> For a real matrix, a pair of complex eigenvalues $a \pm ib$ gives an invariant <em>plane</em> instead of an invariant line. If $x + iy$ is an eigenvector for $a + ib$, where $x$ and $y$ are real vectors, then $x$ and $y$ are linearly independent and</p>
+
+\[A \, [x \mid y] = [x \mid y] \begin{bmatrix} a &amp; b \\ -b &amp; a \end{bmatrix}.\]
+
+    <p>You can check this by taking the real and imaginary parts of $A(x + iy) = (a + ib)(x + iy)$. This is our equation again: the plane spanned by $x$ and $y$ is invariant, and in the coordinates given by $x$ and $y$, $A$ acts on it as a rotation combined with a scaling by $\sqrt{a^2 + b^2}$. The $xy$ plane of the rotation from the previous section is the simplest example.</p>
+  </li>
+  <li>
+    <p>The characteristic polynomial may have repeated roots. For instance, consider the <em>shear</em> matrix</p>
+
+\[\begin{bmatrix} 1 &amp; 1 \\ 0 &amp; 1 \end{bmatrix}\]
+
+    <p>with characteristic polynomial $(\lambda - 1)^2$. It has a double root, $\lambda = 1$, so the shear has only one eigenvalue, and you can check that all of its eigenvectors are multiples of $(1, 0)$. The multiplicity of an eigenvalue as a root of the characteristic polynomial is called the <strong>algebraic multiplicity</strong> of that eigenvalue. In this example, $\lambda = 1$ has an algebraic multiplicity of $2$ but a geometric multiplicity of $1$.</p>
+  </li>
+</ul>
+
+<p>Keep the distinction between algebraic and geometric multiplicities in mind: the algebraic multiplicity is the multiplicity of $\lambda$ as a root of the characteristic polynomial, and the geometric multiplicity is the dimension of $\ker (A - \lambda I)$. Also, note that the algebraic multiplicity is never smaller than the geometric multiplicity (see <a href="https://en.wikipedia.org/wiki/Eigenvalues_and_eigenvectors#Algebraic_multiplicity">here</a>).</p>
+
+<p>For our purposes, it is worth pointing out one more fact. Over the complex numbers every non-constant polynomial has a root. This means that every matrix has at least one eigenvalue<sup id="fnref:axler"><a href="#fn:axler" class="footnote" rel="footnote" role="doc-noteref">3</a></sup>, and therefore at least one invariant line. We will come back to this at the end of the note.</p>
+
+<h3 id="eigen-decomposition">Eigen Decomposition</h3>
+
+<p>Now we use the eigenvalues and eigenvectors of $A$ to write it in a simpler and more understandable form. The best case is when there are enough invariant lines to fill the whole space, that is, when $A$ has $n$ linearly independent eigenvectors $q_1, \cdots, q_n$ with eigenvalues $\lambda_1, \cdots, \lambda_n$ (some of which may be equal). This happens exactly when the geometric multiplicity of every eigenvalue is equal to its algebraic multiplicity. A matrix that satisfies this is called <strong>diagonalizable</strong>. Otherwise, it is called <strong>defective</strong>.</p>
+
+<p>Using the eigenvalues and eigenvectors we create two important matrices, $\Lambda$ and $Q$. $\Lambda$ is a diagonal matrix with the eigenvalues on its diagonal, and $Q$ is created by putting the corresponding eigenvectors next to each other:</p>
+
+\[\Lambda = \mathrm{diag}(\lambda_1, \cdots, \lambda_n), \qquad Q = [q_1 \mid q_2 \mid \cdots \mid q_n].\]
+
+<p>Note that:</p>
+
+<ol>
+  <li>$Q$ is invertible, because its columns are linearly independent.</li>
+  <li>$Q$ can be thought of as a change-of-basis matrix. If $c$ holds the coordinates of a vector in the basis $q_1, \cdots, q_n$, then $Qc$ is the same vector in the standard coordinates, and $Q^{-1}$ takes us back. From here on, we call this basis the <strong>eigenbasis</strong> and the corresponding coordinates the <strong>eigen coordinates</strong>.</li>
+</ol>
+
+<p>Notice that $AQ = Q\Lambda$. This is just the equality $Av = \lambda v$, applied to all $n$ eigenvectors at once:</p>
+
+\[\begin{aligned}
+AQ &amp;= A \, [q_1 \mid q_2 \mid \cdots \mid q_n] \\
+&amp;= [\lambda_1 q_1 \mid \lambda_2 q_2 \mid \cdots \mid \lambda_n q_n] \\
+&amp;= Q \Lambda.
+\end{aligned}\]
+
+<p>It is also our equation $A\Phi = \Phi B$, written for all the $n$ invariant lines at once, which is why $B$ is diagonal here. Multiplying both sides by $Q^{-1}$ from the right gives the <strong>eigen decomposition</strong> of $A$:</p>
+
+\[A = Q \Lambda Q^{-1}.\]
+
+<p>This decomposition explains what $A$ does to a vector $v$ in a very simple manner:</p>
+
+<ol>
+  <li>We change the coordinate system to the eigen coordinates and represent $v$ as a combination of the $q_i$’s. ($Q^{-1}v$)</li>
+  <li>In the eigen coordinates, $A$ has a very simple behavior: it multiplies the $i$-th coordinate by $\lambda_i$. ($\Lambda Q^{-1}v$)</li>
+  <li>Finally, we bring the result back to the standard coordinates. ($Q \Lambda Q^{-1}v$)</li>
+</ol>
+
+<p>This gives a very convenient way of thinking about diagonalizable linear operators: we should see them in their eigen coordinates. There, the effect on each coordinate is simple and disentangled from the other coordinates. A linear operator can warp the space in many different ways, for example by rotating, reflecting, shearing, projecting or scaling. A diagonalizable operator, when viewed in its eigen coordinates, just scales each coordinate by its own factor.</p>
+
+<p>Let’s walk through a pictorial example. Take the matrix</p>
+
+\[\begin{bmatrix} 5/4 &amp; 1/2 \\ 1/4 &amp; 1 \end{bmatrix},\]
+
+<p>whose eigenvalues are $3/2$ and $3/4$, with eigenvectors $(1, 1/2)$ and $(1, -1)$. The figure below shows what it does to the plane, twice. On the left we follow the standard grid, and on the right we follow a grid whose lines run along the two eigenvectors. In both pictures the faint grid shows where the lines start, and one cell is shaded so that you can follow it.</p>
+
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 530 285" width="530" height="285" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="eigen-grid-title">
+<title id="eigen-grid-title">The same matrix carrying the standard grid, and carrying a grid drawn along its eigenvectors.</title>
+<style>
+.eigen-map { animation: eigen-map 10s ease-in-out infinite; }
+@keyframes eigen-map { 0%, 14% { transform: scale(1, 1); } 46%, 86% { transform: scale(1.5, 0.75); } 100% { transform: scale(1, 1); } }
+@media (prefers-reduced-motion: reduce) { .eigen-map { animation: none; transform: scale(1.5, 0.75); } }
+</style>
+<clipPath id="eigen-clip-standard"><rect x="5" y="5" width="240" height="240" rx="3" /></clipPath>
+<g clip-path="url(#eigen-clip-standard)">
+<g transform="translate(125 125) scale(37.5 -37.5)"><g transform="matrix(1 0.5 1 -1 0 0)">
+<g transform="matrix(0.666667 0.333333 0.666667 -0.666667 0 0)">
+<g opacity="0.9">
+<path d="M-9 -12 L-9 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 -9 L12 -9" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" />
+<path d="M-8 -12 L-8 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 -8 L12 -8" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" />
+<path d="M-7 -12 L-7 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 -7 L12 -7" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" />
+<path d="M-6 -12 L-6 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 -6 L12 -6" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" />
+<path d="M-5 -12 L-5 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 -5 L12 -5" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" />
+<path d="M-4 -12 L-4 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 -4 L12 -4" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" />
+<path d="M-3 -12 L-3 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 -3 L12 -3" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" />
+<path d="M-2 -12 L-2 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 -2 L12 -2" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" />
+<path d="M-1 -12 L-1 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 -1 L12 -1" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" />
+<path d="M1 -12 L1 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 1 L12 1" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" />
+<path d="M2 -12 L2 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 2 L12 2" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" />
+<path d="M3 -12 L3 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 3 L12 3" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" />
+<path d="M4 -12 L4 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 4 L12 4" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" />
+<path d="M5 -12 L5 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 5 L12 5" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" />
+<path d="M6 -12 L6 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 6 L12 6" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" />
+<path d="M7 -12 L7 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 7 L12 7" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" />
+<path d="M8 -12 L8 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 8 L12 8" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" />
+<path d="M9 -12 L9 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 9 L12 9" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" />
+</g>
+<path d="M0 0 L1 0 L1 1 L0 1 Z" style="stroke:var(--mute)" stroke-width="1" stroke-dasharray="3 3" vector-effect="non-scaling-stroke" />
+<g opacity="0.45">
+<path d="M0 0 L1 2" style="stroke:var(--mute)" stroke-width="1.8" vector-effect="non-scaling-stroke" />
+<path d="M1 2 h0" style="stroke:var(--mute)" stroke-width="8" vector-effect="non-scaling-stroke" />
+</g>
+</g></g></g>
+<g transform="translate(125 125) scale(37.5 -37.5)"><g transform="matrix(1 0.5 1 -1 0 0)">
+<g class="eigen-map">
+<g transform="matrix(0.666667 0.333333 0.666667 -0.666667 0 0)">
+<g opacity="0.5">
+<path d="M-9 -12 L-9 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 -9 L12 -9" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" />
+<path d="M-8 -12 L-8 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 -8 L12 -8" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" />
+<path d="M-7 -12 L-7 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 -7 L12 -7" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" />
+<path d="M-6 -12 L-6 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 -6 L12 -6" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" />
+<path d="M-5 -12 L-5 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 -5 L12 -5" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" />
+<path d="M-4 -12 L-4 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 -4 L12 -4" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" />
+<path d="M-3 -12 L-3 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 -3 L12 -3" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" />
+<path d="M-2 -12 L-2 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 -2 L12 -2" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" />
+<path d="M-1 -12 L-1 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 -1 L12 -1" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" />
+<path d="M1 -12 L1 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 1 L12 1" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" />
+<path d="M2 -12 L2 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 2 L12 2" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" />
+<path d="M3 -12 L3 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 3 L12 3" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" />
+<path d="M4 -12 L4 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 4 L12 4" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" />
+<path d="M5 -12 L5 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 5 L12 5" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" />
+<path d="M6 -12 L6 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 6 L12 6" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" />
+<path d="M7 -12 L7 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 7 L12 7" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" />
+<path d="M8 -12 L8 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 8 L12 8" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" />
+<path d="M9 -12 L9 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 9 L12 9" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" />
+</g>
+<path d="M0 0 L1 0 L1 1 L0 1 Z" style="fill:currentColor;fill-opacity:0.12;stroke:currentColor" stroke-width="1.2" vector-effect="non-scaling-stroke" />
+<path d="M0 -12 L0 12" style="stroke:var(--mute)" stroke-width="1.3" vector-effect="non-scaling-stroke" />
+<path d="M-12 0 L12 0" style="stroke:var(--mute)" stroke-width="1.3" vector-effect="non-scaling-stroke" />
+<g opacity="1">
+<path d="M0 0 L1 2" style="stroke:currentColor" stroke-width="1.8" vector-effect="non-scaling-stroke" />
+<path d="M1 2 h0" style="stroke:currentColor" stroke-width="8" vector-effect="non-scaling-stroke" />
+</g>
+</g></g></g></g>
+</g>
+<rect x="5" y="5" width="240" height="240" rx="3" style="stroke:var(--rule)" />
+<clipPath id="eigen-clip-eigen"><rect x="285" y="5" width="240" height="240" rx="3" /></clipPath>
+<g clip-path="url(#eigen-clip-eigen)">
+<g transform="translate(405 125) scale(37.5 -37.5)"><g transform="matrix(1 0.5 1 -1 0 0)">
+<g transform="matrix(1 0 0 1 0 0)">
+<g opacity="0.9">
+<path d="M-9 -12 L-9 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 -9 L12 -9" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" />
+<path d="M-8 -12 L-8 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 -8 L12 -8" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" />
+<path d="M-7 -12 L-7 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 -7 L12 -7" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" />
+<path d="M-6 -12 L-6 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 -6 L12 -6" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" />
+<path d="M-5 -12 L-5 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 -5 L12 -5" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" />
+<path d="M-4 -12 L-4 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 -4 L12 -4" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" />
+<path d="M-3 -12 L-3 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 -3 L12 -3" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" />
+<path d="M-2 -12 L-2 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 -2 L12 -2" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" />
+<path d="M-1 -12 L-1 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 -1 L12 -1" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" />
+<path d="M1 -12 L1 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 1 L12 1" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" />
+<path d="M2 -12 L2 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 2 L12 2" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" />
+<path d="M3 -12 L3 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 3 L12 3" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" />
+<path d="M4 -12 L4 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 4 L12 4" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" />
+<path d="M5 -12 L5 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 5 L12 5" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" />
+<path d="M6 -12 L6 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 6 L12 6" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" />
+<path d="M7 -12 L7 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 7 L12 7" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" />
+<path d="M8 -12 L8 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 8 L12 8" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" />
+<path d="M9 -12 L9 12" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 9 L12 9" style="stroke:var(--rule)" stroke-width="1" vector-effect="non-scaling-stroke" />
+</g>
+<path d="M0 0 L1 0 L1 1 L0 1 Z" style="stroke:var(--mute)" stroke-width="1" stroke-dasharray="3 3" vector-effect="non-scaling-stroke" />
+<g opacity="0.45">
+<path d="M0 0 L2 -1" style="stroke:var(--mute)" stroke-width="1.8" vector-effect="non-scaling-stroke" />
+<path d="M2 -1 h0" style="stroke:var(--mute)" stroke-width="8" vector-effect="non-scaling-stroke" />
+</g>
+</g></g></g>
+<g transform="translate(405 125) scale(37.5 -37.5)"><g transform="matrix(1 0.5 1 -1 0 0)">
+<g class="eigen-map">
+<g transform="matrix(1 0 0 1 0 0)">
+<g opacity="0.5">
+<path d="M-9 -12 L-9 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 -9 L12 -9" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" />
+<path d="M-8 -12 L-8 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 -8 L12 -8" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" />
+<path d="M-7 -12 L-7 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 -7 L12 -7" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" />
+<path d="M-6 -12 L-6 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 -6 L12 -6" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" />
+<path d="M-5 -12 L-5 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 -5 L12 -5" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" />
+<path d="M-4 -12 L-4 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 -4 L12 -4" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" />
+<path d="M-3 -12 L-3 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 -3 L12 -3" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" />
+<path d="M-2 -12 L-2 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 -2 L12 -2" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" />
+<path d="M-1 -12 L-1 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 -1 L12 -1" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" />
+<path d="M1 -12 L1 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 1 L12 1" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" />
+<path d="M2 -12 L2 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 2 L12 2" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" />
+<path d="M3 -12 L3 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 3 L12 3" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" />
+<path d="M4 -12 L4 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 4 L12 4" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" />
+<path d="M5 -12 L5 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 5 L12 5" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" />
+<path d="M6 -12 L6 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 6 L12 6" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" />
+<path d="M7 -12 L7 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 7 L12 7" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" />
+<path d="M8 -12 L8 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 8 L12 8" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" />
+<path d="M9 -12 L9 12" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" /><path d="M-12 9 L12 9" style="stroke:var(--mute)" stroke-width="1" vector-effect="non-scaling-stroke" />
+</g>
+<path d="M0 0 L1 0 L1 1 L0 1 Z" style="fill:currentColor;fill-opacity:0.12;stroke:currentColor" stroke-width="1.2" vector-effect="non-scaling-stroke" />
+<path d="M0 -12 L0 12" style="stroke:var(--rubric)" stroke-width="1.6" vector-effect="non-scaling-stroke" />
+<path d="M-12 0 L12 0" style="stroke:var(--rubric)" stroke-width="1.6" vector-effect="non-scaling-stroke" />
+<g opacity="1">
+<path d="M0 0 L2 -1" style="stroke:currentColor" stroke-width="1.8" vector-effect="non-scaling-stroke" />
+<path d="M2 -1 h0" style="stroke:currentColor" stroke-width="8" vector-effect="non-scaling-stroke" />
+</g>
+</g></g></g></g>
+</g>
+<rect x="285" y="5" width="240" height="240" rx="3" style="stroke:var(--rule)" />
+<text x="517.0" y="90.0" text-anchor="end" font-size="16" style="fill:var(--rubric);stroke:var(--paper);stroke-width:5px;paint-order:stroke">× 3/2</text>
+<text x="493.0" y="237.0" text-anchor="end" font-size="16" style="fill:var(--rubric);stroke:var(--paper);stroke-width:5px;paint-order:stroke">× 3/4</text>
+<text x="125.0" y="271.0" text-anchor="middle" font-size="16" font-style="italic" style="fill:var(--mute);stroke:none">the standard grid</text>
+<text x="405.0" y="271.0" text-anchor="middle" font-size="16" font-style="italic" style="fill:var(--mute);stroke:none">a grid along the eigenvectors</text>
+</svg>
+
+<figcaption>The same matrix, seen in two coordinate systems. On the left, the lines of the standard grid turn away from where they started and the shaded square becomes a slanted parallelogram. On the right, every line stays parallel to itself and the two red lines do not move at all: the shaded cell is only stretched by $3/2$ along one of its sides and shrunk by $3/4$ along the other. The dot marks the same vector, $(1, 2)$, in both pictures.</figcaption>
+</figure>
+
+<h3 id="use-cases">Use Cases</h3>
+
+<p>Representing a matrix in this form has one very important computational implication: its powers become easy to compute. To see this, note that</p>
+
+\[A^k = (Q \Lambda Q^{-1})(Q \Lambda Q^{-1}) \cdots (Q \Lambda Q^{-1}) = Q \Lambda^k Q^{-1},\]
+
+<p>and because $\Lambda$ is diagonal, we can simply raise each of its diagonal entries to the $k$-th power to get $\Lambda^k$. The same thing works for the matrix exponential, $e^A = Q e^\Lambda Q^{-1}$, where $e^\Lambda$ is a diagonal matrix with $e^{\lambda_1}, \cdots, e^{\lambda_n}$ on its diagonal. This is significant, because matrix exponentials come up in many places, most notably in differential equations (hence in dynamical systems, control theory, etc.).</p>
+
+<p>Before closing the page on this section, it is worth noting once more what makes all of this so easy. We decomposed the space into $n$ separate one dimensional invariant subspaces, and on each of them $A$ has the simple effect of multiplying by a scalar. So $A^k$ just multiplies by that scalar $k$ times, and what happens on one line has nothing to do with what happens on the others.</p>
+
+<h2 id="jordan-decomposition">Jordan Decomposition</h2>
+
+<h3 id="non-diagonalizability">Non-Diagonalizability</h3>
+
+<p>As we saw, a matrix is non-diagonalizable if it has an eigenvalue whose algebraic and geometric multiplicities do not coincide. The shear is the simplest example. It has only one invariant line, and one line cannot fill a plane.</p>
+
+<p>How can this happen and what does it mean? To see this, let us change the shear operator a little:</p>
+
+\[A_\epsilon = \begin{bmatrix} 1 &amp; 1 \\ 0 &amp; 1 + \epsilon \end{bmatrix}.\]
+
+<p>For any $\epsilon \neq 0$ this matrix has two different eigenvalues, $1$ and $1 + \epsilon$, with eigenvectors</p>
+
+\[q_1 = \begin{bmatrix} 1 \\ 0 \end{bmatrix}, \qquad q_2 = \begin{bmatrix} 1 \\ \epsilon \end{bmatrix}.\]
+
+<p>So $A_\epsilon$ has two invariant lines and is diagonalizable. Now let $\epsilon$ go to zero. The two eigenvalues move towards each other, and at the same time the second line turns towards the first one. At $\epsilon = 0$ they are the same line. In other words, a matrix like the shear is what we get when two invariant lines of a diagonalizable matrix are pushed onto each other.</p>
+
+<p>Is anything left of the second direction? The difference $q_2 - q_1 = (0, \epsilon)$ shrinks to zero. But if we divide it by the gap between the two eigenvalues, we get</p>
+
+\[\frac{q_2 - q_1}{\epsilon} = \begin{bmatrix} 0 \\ 1 \end{bmatrix}\]
+
+<p>for every $\epsilon$ (with this choice of $q_2$). This vector survives the collision!</p>
+
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 300" width="460" height="300" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="collision-title">
+<title id="collision-title">Two invariant lines close onto each other; the difference of their eigenvectors, divided by the gap, stays where it is.</title>
+<style>
+.collision-squeeze { animation: collision-squeeze 9s ease-in-out infinite; }
+.collision-q2 { animation: collision-q2 9s ease-in-out infinite; }
+@keyframes collision-squeeze { 0%, 10% { transform: scale(1, 1); } 55%, 86% { transform: scale(1, 0); } 100% { transform: scale(1, 1); } }
+@keyframes collision-q2 { 0%, 10% { transform: translateY(0); } 55%, 86% { transform: translateY(120px); } 100% { transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .collision-squeeze, .collision-q2 { animation: none; } }
+</style>
+<clipPath id="collision-clip"><rect x="18" y="26" width="424" height="262" /></clipPath>
+<g clip-path="url(#collision-clip)"><g transform="translate(128 214) scale(120 -120)"><g class="collision-squeeze">
+<path d="M-0.9 -0.9 L2.5 2.5" style="stroke:var(--rubric)" stroke-width="1.4" vector-effect="non-scaling-stroke" />
+<path d="M1 0 L1 1" style="stroke:var(--rubric)" stroke-width="7" vector-effect="non-scaling-stroke" opacity="0.3" stroke-linecap="butt" />
+<path d="M1 1 L1 1" style="stroke:currentColor" stroke-width="8" vector-effect="non-scaling-stroke" />
+</g></g></g>
+<path d="M20.0,214.0 L428.0,214.0" style="stroke:var(--rubric)" stroke-width="1.4" />
+<path d="M248.0,214.0 L248.0,104.0" style="stroke:currentColor" stroke-width="1.8" /><path d="M248.0,94.0 L251.6,104.0 L244.4,104.0 Z" style="fill:currentColor" />
+<circle cx="248.0" cy="214.0" r="4" style="fill:currentColor" />
+<text x="237.0" y="236.0" text-anchor="end" font-size="19" font-style="italic" style="fill:currentColor;stroke:none">q<tspan dy="4" font-size="68%" font-style="normal">1</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="260.0" y="114.0" text-anchor="start" font-size="19" font-style="italic" style="fill:currentColor;stroke:var(--paper);stroke-width:5px;paint-order:stroke" class="collision-q2">q<tspan dy="4" font-size="68%" font-style="normal">2</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="235.0" y="110.0" text-anchor="end" font-size="19" font-style="italic" style="fill:currentColor;stroke:var(--paper);stroke-width:5px;paint-order:stroke">(q<tspan dy="4" font-size="68%" font-style="normal">2</tspan><tspan dy="-4">&#8203;</tspan> − q<tspan dy="4" font-size="68%" font-style="normal">1</tspan><tspan dy="-4">&#8203;</tspan>) / ε</text>
+</svg>
+
+<figcaption>As $\epsilon$ goes to zero, the invariant line of $q_2$ closes onto the invariant line of $q_1$, and the difference $q_2 - q_1$ (the shaded segment) shrinks to nothing. The arrow is this difference divided by $\epsilon$. It does not move.</figcaption>
+</figure>
+
+<p>It is no longer an eigenvector, but it is the next best thing:</p>
+
+\[\left( \begin{bmatrix} 1 &amp; 1 \\ 0 &amp; 1 \end{bmatrix} - I \right) \begin{bmatrix} 0 \\ 1 \end{bmatrix} = \begin{bmatrix} 1 \\ 0 \end{bmatrix}.\]
+
+<p>The matrix in the parentheses is the shear with its eigenvalue subtracted ($A - \lambda I$, with $\lambda = 1$). It sends our vector to the eigenvector that did survive, and it sends that eigenvector to zero.</p>
+
+<p>This is a remarkable fact, so let’s linger on it some more. Call the vector that survived $v = (0, 1)$. The operator $A$ sends $q_1$ to $\lambda q_1$, since it is an ordinary eigenvector. What does it do to $v$? Moving the $\lambda v$ in the equation above to the other side, we get</p>
+
+\[Av = \lambda v + q_1.\]
+
+<p>So $A$ stretches $v$ by $\lambda$ <em>as if it were an eigenvector</em>, except that it adds a residual along the actual eigenvector. For the shear $\lambda = 1$, so the stretch does nothing and only the residual is visible. But nothing here depends on that. If we replace the two $1$’s on the diagonal of the shear by any other number $\lambda$, both equations, $Aq_1 = \lambda q_1$ and $Av = \lambda v + q_1$, still hold.</p>
+
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 290" width="440" height="290" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="residual-title">
+<title id="residual-title">A Jordan block stretches the eigenvector q1, and stretches the vector v and then pushes it along q1.</title>
+<path d="M43.6,232.0 L407.6,232.0" style="stroke:var(--rubric)" stroke-width="1.4" />
+<path d="M262.0,232.0 L309.0,232.0" style="stroke:var(--mute)" stroke-width="1.6" /><path d="M318.0,232.0 L309.0,235.2 L309.0,228.8 Z" style="fill:var(--mute)" />
+<path d="M150.0,232.0 L252.0,232.0" style="stroke:currentColor" stroke-width="1.8" /><path d="M262.0,232.0 L252.0,235.6 L252.0,228.4 Z" style="fill:currentColor" />
+<text x="258.0" y="256.0" text-anchor="end" font-size="19" font-style="italic" style="fill:currentColor;stroke:none">q<tspan dy="4" font-size="68%" font-style="normal">1</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="318.0" y="256.0" text-anchor="middle" font-size="19" font-style="italic" style="fill:currentColor;stroke:none">Aq<tspan dy="4" font-size="68%" font-style="normal">1</tspan><tspan dy="-4">&#8203;</tspan> = λq<tspan dy="4" font-size="68%" font-style="normal">1</tspan><tspan dy="-4">&#8203;</tspan></text>
+<path d="M150.0,120.0 L150.0,73.0" style="stroke:var(--mute)" stroke-width="1.6" /><path d="M150.0,64.0 L153.2,73.0 L146.8,73.0 Z" style="fill:var(--mute)" />
+<path d="M150.0,232.0 L150.0,130.0" style="stroke:currentColor" stroke-width="1.8" /><path d="M150.0,120.0 L153.6,130.0 L146.4,130.0 Z" style="fill:currentColor" />
+<path d="M150.0,64.0 L252.0,64.0" style="stroke:var(--rubric)" stroke-width="1.8" /><path d="M262.0,64.0 L252.0,67.6 L252.0,60.4 Z" style="fill:var(--rubric)" />
+<path d="M150.0,232.0 L256.5,72.3" style="stroke:currentColor" stroke-width="1.8" /><path d="M262.0,64.0 L259.4,74.3 L253.5,70.3 Z" style="fill:currentColor" />
+<circle cx="150.0" cy="232.0" r="3" style="fill:currentColor" />
+<text x="140.0" y="134.0" text-anchor="end" font-size="19" font-style="italic" style="fill:currentColor;stroke:none">v</text>
+<text x="140.0" y="76.0" text-anchor="end" font-size="19" font-style="italic" style="fill:var(--mute);stroke:none">λv</text>
+<text x="206.0" y="54.0" text-anchor="middle" font-size="19" font-style="italic" style="fill:var(--rubric);stroke:none">+ q<tspan dy="4" font-size="68%" font-style="normal">1</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="274.0" y="70.0" text-anchor="start" font-size="19" font-style="italic" style="fill:currentColor;stroke:none">Av = λv + q<tspan dy="4" font-size="68%" font-style="normal">1</tspan><tspan dy="-4">&#8203;</tspan></text>
+</svg>
+
+<figcaption>The shear with $\lambda$ on its diagonal instead of $1$, drawn for $\lambda = 3/2$. The eigenvector $q_1$ is stretched by $\lambda$ and stays on its line. The vector $v$ is stretched by $\lambda$ too, but then it is pushed sideways by $q_1$, so $Av$ is not on the line of $v$.</figcaption>
+</figure>
+
+<p>Keep these two vectors in mind. They are our first example of a <em>chain</em>.</p>
+
+<p>A non-diagonalizable matrix<sup id="fnref:rare"><a href="#fn:rare" class="footnote" rel="footnote" role="doc-noteref">4</a></sup> does not have enough eigenvectors to make a basis, so we have to make a concession. Remember why a basis of eigenvectors was so appealing: it decomposed the whole space into $n$ one dimensional invariant subspaces, and $A$ acted on each of them independently. In the Jordan decomposition we still decompose the space into invariant subspaces, but we allow them to have more than one dimension. In return, we ask that the effect of $A$ on each of them, in an appropriate basis, be <em>almost</em> as simple as multiplying by a scalar. We will see exactly what “almost” means below. But first, let us define these subspaces.</p>
+
+<h3 id="generalized-eigenspace">Generalized Eigenspace</h3>
+
+<p>Remember that the eigenspace corresponding to the eigenvalue $\lambda$ was $\ker (A - \lambda I)$. The <strong>generalized eigenspace</strong> corresponding to an eigenvalue $\lambda$ is defined simply as</p>
+
+\[E_\lambda = \ker (A - \lambda I)^n.\]
+
+<p>You can think of $E_\lambda$ as the vectors that are <em>eventually</em> sent to zero by $A - \lambda I$: eigenvectors are sent to zero by one application, some other vectors are first sent to the eigenspace and then to zero after two applications, and so on. This subspace has three important properties:</p>
+
+<ul>
+  <li>It is an invariant subspace for $A$.</li>
+  <li>Its dimension is equal to the <strong>algebraic</strong> multiplicity of $\lambda$.</li>
+  <li>If $\lambda_1, \cdots, \lambda_r$ are the different eigenvalues of $A$, then $V = E_{\lambda_1} \oplus \cdots \oplus E_{\lambda_r}$.</li>
+</ul>
+
+<p>The first property is easy to see. $A$ commutes with $(A - \lambda I)^n$, so if $(A - \lambda I)^n v = 0$ then $(A - \lambda I)^n A v = A (A - \lambda I)^n v = 0$. The proofs for the other two are a bit more involved, but you can see <a href="https://en.wikipedia.org/wiki/Generalized_eigenvector">this</a>, or Sections 8A and 8B of Axler’s book, if you are interested.</p>
+
+<p>The third property is the important one. It says that the space <em>always</em> splits into invariant subspaces, one for each eigenvalue, whether $A$ is diagonalizable or not. (When $A$ is diagonalizable, these are just the eigenspaces.) Notice also that we needed the eigenvalues, the roots of the characteristic polynomial, just to define these pieces. What is left is to understand what $A$ does inside one of them.</p>
+
+<h3 id="chains">Chains</h3>
+
+<p>Fix an eigenvalue $\lambda$ and write $N = A - \lambda I$. By definition, applying $N$ enough times sends every vector of $E_\lambda$ to zero. This means that if we start from any non-zero vector of $E_\lambda$ and keep applying $N$, we get a sequence of non-zero vectors that ends at zero:</p>
+
+\[v_m \; \xrightarrow{N} \; v_{m-1} \; \xrightarrow{N} \; \cdots \; \xrightarrow{N} \; v_1 \; \xrightarrow{N} \; 0.\]
+
+<p>We call this a <strong>chain</strong> of length $m$, and its vectors are called <strong>generalized eigenvectors</strong>. The vector $v_j$ is said to be of rank $j$, because it takes $j$ applications of $N$ to send it to zero. A generalized eigenvector of rank $1$ is a regular eigenvector. For the shear, the chain is $(0, 1) \to (1, 0) \to 0$.</p>
+
+<p>It helps to picture a chain as a ladder, with $v_1$ on the bottom rung and $v_m$ on the top one. Applying $N$ moves every vector one rung down, and the bottom rung falls off to zero.</p>
+
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 330" width="300" height="330" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="chain-title">
+<title id="chain-title">A chain drawn as a ladder: N moves every rung one step down and the bottom rung goes to zero.</title>
+<rect x="41" y="40" width="218" height="234" rx="6" style="fill:var(--wash);stroke:var(--rule)" />
+<rect x="52" y="95" width="196" height="173" rx="6" style="fill:var(--wash);stroke:var(--rule)" />
+<rect x="63" y="150" width="174" height="112" rx="6" style="fill:var(--wash);stroke:var(--rule)" />
+<rect x="74" y="205" width="152" height="51" rx="6" style="fill:var(--wash);stroke:var(--rule)" />
+<path d="M112.0,49.0 L112.0,250.0" style="stroke:var(--rule)" stroke-width="1" />
+<path d="M188.0,49.0 L188.0,250.0" style="stroke:var(--rule)" stroke-width="1" />
+<path d="M112.0,232.0 L188.0,232.0" style="stroke:currentColor" stroke-width="1.8" />
+<text x="103.0" y="238.0" text-anchor="end" font-size="19" font-style="italic" style="fill:currentColor;stroke:none">v<tspan dy="4" font-size="68%" font-style="normal">1</tspan><tspan dy="-4">&#8203;</tspan></text>
+<path d="M112.0,177.0 L188.0,177.0" style="stroke:currentColor" stroke-width="1.8" />
+<text x="103.0" y="183.0" text-anchor="end" font-size="19" font-style="italic" style="fill:currentColor;stroke:none">v<tspan dy="4" font-size="68%" font-style="normal">2</tspan><tspan dy="-4">&#8203;</tspan></text>
+<path d="M112.0,122.0 L188.0,122.0" style="stroke:currentColor" stroke-width="1.8" />
+<text x="103.0" y="128.0" text-anchor="end" font-size="19" font-style="italic" style="fill:currentColor;stroke:none">v<tspan dy="4" font-size="68%" font-style="normal">3</tspan><tspan dy="-4">&#8203;</tspan></text>
+<path d="M112.0,67.0 L188.0,67.0" style="stroke:currentColor" stroke-width="1.8" />
+<text x="103.0" y="73.0" text-anchor="end" font-size="19" font-style="italic" style="fill:currentColor;stroke:none">v<tspan dy="4" font-size="68%" font-style="normal">4</tspan><tspan dy="-4">&#8203;</tspan></text>
+<path d="M150.0,75.0 L150.0,106.0" style="stroke:var(--mute)" stroke-width="1.3" /><path d="M150.0,114.0 L147.1,106.0 L152.9,106.0 Z" style="fill:var(--mute)" />
+<path d="M150.0,130.0 L150.0,161.0" style="stroke:var(--mute)" stroke-width="1.3" /><path d="M150.0,169.0 L147.1,161.0 L152.9,161.0 Z" style="fill:var(--mute)" />
+<path d="M150.0,185.0 L150.0,216.0" style="stroke:var(--mute)" stroke-width="1.3" /><path d="M150.0,224.0 L147.1,216.0 L152.9,216.0 Z" style="fill:var(--mute)" />
+<path d="M150.0,240.0 L150.0,290.0" style="stroke:var(--mute)" stroke-width="1.3" /><path d="M150.0,298.0 L147.1,290.0 L152.9,290.0 Z" style="fill:var(--mute)" />
+<text x="159.0" y="100.5" text-anchor="start" font-size="17" font-style="italic" style="fill:var(--mute);stroke:none">N</text>
+<text x="150.0" y="319.0" text-anchor="middle" font-size="19" style="fill:currentColor;stroke:none">0</text>
+</svg>
+
+<figcaption>A chain of length $4$, drawn as a ladder. $N$ moves every rung one step down, and the bottom rung goes to zero. (We will get to the shaded boxes in a moment.)</figcaption>
+</figure>
+
+<p>Notice that the whole chain is generated by its top vector: start from $v_m$, keep applying $N$, and you visit every rung. Start from $v_1$ instead and you only get a line. We will come back to this at the end.</p>
+
+<p>What does $A$ do to a chain? Since $A = \lambda I + N$,</p>
+
+\[A v_1 = \lambda v_1, \qquad A v_j = \lambda v_j + v_{j-1} \quad \text{for } j &gt; 1.\]
+
+<p>In particular, the span of a chain is an invariant subspace. The vectors of a chain are also linearly independent, so we can use them as a basis for their span, and in this basis our equation $A\Phi = \Phi B$ becomes</p>
+
+\[A \, [v_1 \mid v_2 \mid \cdots \mid v_m] = [v_1 \mid v_2 \mid \cdots \mid v_m]
+\begin{bmatrix}
+\lambda &amp; 1 &amp; &amp; \\
+&amp; \lambda &amp; \ddots &amp; \\
+&amp; &amp; \ddots &amp; 1 \\
+&amp; &amp; &amp; \lambda
+\end{bmatrix}.\]
+
+<p>The matrix on the right is called a <strong>Jordan block</strong>. Its $j$-th column holds the coordinates of $Av_j$: a $\lambda$ on the diagonal for $\lambda v_j$, and (for $j &gt; 1$) a $1$ right above it for $v_{j-1}$.</p>
+
+<p>So here is what $A$ does along each vector of the chain. It stretches $v_j$ by $\lambda$, as if it were an eigenvector, and then pushes it along the rung below by adding $v_{j-1}$. This is the same residual that we saw in the picture of the shear, repeated on every rung. Only the bottom rung, $v_1$, has nothing below it, so it is the one true eigenvector of the chain. Every other rung fails to be an eigenvector by exactly one copy of the rung below it<sup id="fnref:coordinates"><a href="#fn:coordinates" class="footnote" rel="footnote" role="doc-noteref">5</a></sup>.</p>
+
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 524 252" width="524" height="252" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="chain-action-title">
+<title id="chain-action-title">The image of each vector of a chain: a multiple of itself, plus one copy of the vector on the rung below. Only the bottom vector is sent to a multiple of itself.</title>
+<path d="M44.0,233.0 L510.0,233.0" style="stroke:var(--rule)" stroke-width="1" />
+<text x="36.0" y="228.0" text-anchor="end" font-size="19" font-style="italic" style="fill:currentColor;stroke:none">v<tspan dy="4" font-size="68%" font-style="normal">1</tspan><tspan dy="-4">&#8203;</tspan></text>
+<path d="M44.0,183.0 L510.0,183.0" style="stroke:var(--rule)" stroke-width="1" />
+<text x="36.0" y="178.0" text-anchor="end" font-size="19" font-style="italic" style="fill:currentColor;stroke:none">v<tspan dy="4" font-size="68%" font-style="normal">2</tspan><tspan dy="-4">&#8203;</tspan></text>
+<path d="M44.0,133.0 L510.0,133.0" style="stroke:var(--rule)" stroke-width="1" />
+<text x="36.0" y="128.0" text-anchor="end" font-size="19" font-style="italic" style="fill:currentColor;stroke:none">v<tspan dy="4" font-size="68%" font-style="normal">3</tspan><tspan dy="-4">&#8203;</tspan></text>
+<path d="M44.0,83.0 L510.0,83.0" style="stroke:var(--rule)" stroke-width="1" />
+<text x="36.0" y="78.0" text-anchor="end" font-size="19" font-style="italic" style="fill:currentColor;stroke:none">v<tspan dy="4" font-size="68%" font-style="normal">4</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="52.0" y="38.0" text-anchor="start" font-size="17" font-style="italic" style="fill:var(--mute);stroke:none">Av<tspan dy="4" font-size="68%" font-style="normal">1</tspan><tspan dy="-4">&#8203;</tspan></text>
+<rect x="52.0" y="215.0" width="54.0" height="14" style="fill:currentColor;fill-opacity:0.8" />
+<text x="113.0" y="228.0" text-anchor="start" font-size="16" font-style="italic" style="fill:currentColor;stroke:none">λv<tspan dy="4" font-size="68%" font-style="normal">1</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="170.0" y="38.0" text-anchor="start" font-size="17" font-style="italic" style="fill:var(--mute);stroke:none">Av<tspan dy="4" font-size="68%" font-style="normal">2</tspan><tspan dy="-4">&#8203;</tspan></text>
+<rect x="170.0" y="165.0" width="54.0" height="14" style="fill:currentColor;fill-opacity:0.8" />
+<text x="231.0" y="178.0" text-anchor="start" font-size="16" font-style="italic" style="fill:currentColor;stroke:none">λv<tspan dy="4" font-size="68%" font-style="normal">2</tspan><tspan dy="-4">&#8203;</tspan></text>
+<rect x="170.0" y="215.0" width="36.0" height="14" style="fill:var(--rubric);fill-opacity:0.75" />
+<text x="213.0" y="228.0" text-anchor="start" font-size="16" font-style="italic" style="fill:var(--rubric);stroke:none">+ v<tspan dy="4" font-size="68%" font-style="normal">1</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="288.0" y="38.0" text-anchor="start" font-size="17" font-style="italic" style="fill:var(--mute);stroke:none">Av<tspan dy="4" font-size="68%" font-style="normal">3</tspan><tspan dy="-4">&#8203;</tspan></text>
+<rect x="288.0" y="115.0" width="54.0" height="14" style="fill:currentColor;fill-opacity:0.8" />
+<text x="349.0" y="128.0" text-anchor="start" font-size="16" font-style="italic" style="fill:currentColor;stroke:none">λv<tspan dy="4" font-size="68%" font-style="normal">3</tspan><tspan dy="-4">&#8203;</tspan></text>
+<rect x="288.0" y="165.0" width="36.0" height="14" style="fill:var(--rubric);fill-opacity:0.75" />
+<text x="331.0" y="178.0" text-anchor="start" font-size="16" font-style="italic" style="fill:var(--rubric);stroke:none">+ v<tspan dy="4" font-size="68%" font-style="normal">2</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="406.0" y="38.0" text-anchor="start" font-size="17" font-style="italic" style="fill:var(--mute);stroke:none">Av<tspan dy="4" font-size="68%" font-style="normal">4</tspan><tspan dy="-4">&#8203;</tspan></text>
+<rect x="406.0" y="65.0" width="54.0" height="14" style="fill:currentColor;fill-opacity:0.8" />
+<text x="467.0" y="78.0" text-anchor="start" font-size="16" font-style="italic" style="fill:currentColor;stroke:none">λv<tspan dy="4" font-size="68%" font-style="normal">4</tspan><tspan dy="-4">&#8203;</tspan></text>
+<rect x="406.0" y="115.0" width="36.0" height="14" style="fill:var(--rubric);fill-opacity:0.75" />
+<text x="449.0" y="128.0" text-anchor="start" font-size="16" font-style="italic" style="fill:var(--rubric);stroke:none">+ v<tspan dy="4" font-size="68%" font-style="normal">3</tspan><tspan dy="-4">&#8203;</tspan></text>
+</svg>
+
+<figcaption>What $A$ does to each vector of a chain of length $4$, drawn for $\lambda = 3/2$. Each panel shows the image of one $v_j$ as bars on the rungs of the ladder: a part of length $\lambda$ on its own rung and, in red, a part of length one on the rung below. Only the image of $v_1$ stays on its own rung.</figcaption>
+</figure>
+
+<p>This leak from each rung to the one below it is the only difference between a Jordan block and a diagonal matrix, and it is what “almost” meant.</p>
+
+<p>Can a chain be cut into smaller independent pieces? No. $N$ only moves things down the ladder, so an invariant subspace that contains a vector reaching up to rung $j$ must contain $v_j$ and every rung below it. This means that the non-zero invariant subspaces inside the span of a chain are exactly</p>
+
+\[\mathrm{span}\{v_1\} \subset \mathrm{span}\{v_1, v_2\} \subset \cdots \subset \mathrm{span}\{v_1, \cdots, v_m\},\]
+
+<p>and nothing else<sup id="fnref:nested"><a href="#fn:nested" class="footnote" rel="footnote" role="doc-noteref">6</a></sup>. These are the shaded boxes in the figure above: each of them is a bottom part of the ladder. They are nested inside each other, so no two of them can be put side by side to make up the whole span. A chain is a piece that cannot be split any further.</p>
+
+<p>It turns out that chains are all we need: every generalized eigenspace $E_\lambda$ has a basis that is made of chains. The number of chains of $\lambda$ is equal to its geometric multiplicity (each chain ends in its own eigenvector), and their lengths add up to its algebraic multiplicity. If we put all the chains of all the eigenvalues side by side in a matrix $P$, we get the <strong>Jordan decomposition</strong></p>
+
+\[A = P J P^{-1},\]
+
+<p>where $J$ is block diagonal with one Jordan block for each chain. $P$ is analogous to $Q$ in the eigen decomposition and $J$ is analogous to $\Lambda$. In fact, a diagonalizable matrix is just the special case in which every chain has length one.</p>
+
+<h3 id="an-example">An Example</h3>
+
+<p>To see how chains are found, consider the matrix below:</p>
+
+\[A = \begin{bmatrix}
+1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\
+3 &amp; 1 &amp; 0 &amp; 0 &amp; 0 \\
+6 &amp; 3 &amp; 2 &amp; 0 &amp; 0 \\
+10 &amp; 6 &amp; 3 &amp; 2 &amp; 0 \\
+15 &amp; 10 &amp; 6 &amp; 3 &amp; 2
+\end{bmatrix}.\]
+
+<p>It is triangular, so its eigenvalues can be read from its diagonal: $\lambda_1 = 1$ with algebraic multiplicity $2$, and $\lambda_2 = 2$ with algebraic multiplicity $3$. You can verify that both of them have a geometric multiplicity of $1$. So there are only two invariant lines in a five dimensional space, and we should expect one chain of length $2$ and one chain of length $3$.</p>
+
+<p>Let us find the chain of $\lambda_2 = 2$. We start from the bottom of the chain, which is a regular eigenvector. Solving $(A - 2I)x = 0$ gives $x_1 = x_2 = x_3 = x_4 = 0$ and leaves $x_5$ free. To keep the numbers simple later on, we choose</p>
+
+\[v_1 = (0, 0, 0, 0, 9).\]
+
+<p>Next, we climb up. The vector above $v_1$ must be mapped to $v_1$ by $A - 2I$, so we solve $(A - 2I)x = v_1$ for $x$:</p>
+
+\[\begin{bmatrix}
+-1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \\
+3 &amp; -1 &amp; 0 &amp; 0 &amp; 0 \\
+6 &amp; 3 &amp; 0 &amp; 0 &amp; 0 \\
+10 &amp; 6 &amp; 3 &amp; 0 &amp; 0 \\
+15 &amp; 10 &amp; 6 &amp; 3 &amp; 0
+\end{bmatrix}
+\begin{bmatrix} x_1 \\ x_2 \\ x_3 \\ x_4 \\ x_5 \end{bmatrix}
+=
+\begin{bmatrix} 0 \\ 0 \\ 0 \\ 0 \\ 9 \end{bmatrix},\]
+
+<p>which gives us $x_1 = x_2 = x_3 = 0$ and $x_4 = 3$, while $x_5$ is free and we set it to zero. This is $v_2$. One more step, solving $(A - 2I)x = v_2$, gives $x_1 = x_2 = 0$, $x_3 = 1$ and $x_4 = -2$. Putting it all together, the chain is</p>
+
+\[v_3 = (0, 0, 1, -2, 0) \; \to \; v_2 = (0, 0, 0, 3, 0) \; \to \; v_1 = (0, 0, 0, 0, 9) \; \to \; 0.\]
+
+<p>A few quick exercises to sanity check this:</p>
+
+<ul>
+  <li>Verify that $(A - 2I)x = v_3$ has no solution. So the chain stops at length $3$, as expected.</li>
+  <li>Verify that $v_1, v_2, v_3$ span $\ker (A - 2I)^5$, the generalized eigenspace of $\lambda_2$.</li>
+  <li>Find the chain of $\lambda_1 = 1$ in the same way. One answer is $w_2 = (1, 0, -15, 44, -60) \to w_1 = (0, 3, -9, 9, -3) \to 0$.</li>
+  <li>Bonus: think about what we should do if the set of solutions to one of these systems is more than one dimensional<sup id="fnref:bonus"><a href="#fn:bonus" class="footnote" rel="footnote" role="doc-noteref">7</a></sup>.</li>
+</ul>
+
+<p>Putting the two chains side by side, $P = [w_1 \mid w_2 \mid v_1 \mid v_2 \mid v_3]$, we get $A = PJP^{-1}$ with</p>
+
+\[J = \begin{bmatrix}
+1 &amp; 1 &amp; &amp; &amp; \\
+&amp; 1 &amp; &amp; &amp; \\
+&amp; &amp; 2 &amp; 1 &amp; \\
+&amp; &amp; &amp; 2 &amp; 1 \\
+&amp; &amp; &amp; &amp; 2
+\end{bmatrix}.\]
+
+<p>In the coordinates given by $P$, this matrix that looked complicated is just two chains, one of length $2$ and one of length $3$, that have nothing to do with each other. This again comes from the fact that each block in $J$ corresponds to an invariant subspace, and the effect of $A$ on it can be studied independently.</p>
+
+<h3 id="powers-of-a-jordan-block">Powers of a Jordan Block</h3>
+
+<p>Inside an invariant line, $A^k$ just multiplies by $\lambda^k$. What happens inside a chain? Computing the powers is not as straightforward as with diagonal matrices, but it is still simple, because we can consider one block at a time.</p>
+
+<p>Take one Jordan block of size $m$ and write it as $\lambda I + N$, where $N$ now stands for the same block with zeros on its diagonal. In the coordinates of the chain, $N$ is a shift: it sends $(c_1, c_2, \cdots, c_m)$ to $(c_2, \cdots, c_m, 0)$. If we shift a list of length $m$ to the left $m$ times, nothing is left, so $N^m = 0$. Now, $\lambda I$ and $N$ commute, so we can use the binomial theorem:</p>
+
+\[(\lambda I + N)^k = \sum_{j=0}^{\min(k, \, m-1)} \binom{k}{j} \lambda^{k-j} N^j.\]
+
+<p>The sum never goes beyond $j = m - 1$, because all the higher powers of $N$ are zero. In a diagonal matrix, the $k$-th power only knows about $\lambda^k$. Here it also knows about $k\lambda^{k-1}$, $\binom{k}{2}\lambda^{k-2}$ and so on, which are the derivatives of $\lambda^k$, each divided by a factorial.</p>
+
+<p>This has a curious consequence: a chain can count. For the shear we have $\lambda = 1$ and</p>
+
+\[\begin{bmatrix} 1 &amp; 1 \\ 0 &amp; 1 \end{bmatrix}^k = \begin{bmatrix} 1 &amp; k \\ 0 &amp; 1 \end{bmatrix}.\]
+
+<p>The number of steps appears inside the matrix! A diagonalizable matrix whose only eigenvalue is $1$ could never do this, because it would have to be the identity. Here is a way to see where the $k$ comes from. Before the collision, $A_\epsilon^k$ multiplies $q_1$ by $1$ and $q_2$ by $(1 + \epsilon)^k$. It therefore sends the vector $(q_2 - q_1)/\epsilon$ to itself plus $q_2$ times $((1 + \epsilon)^k - 1)/\epsilon$, the difference of the two factors divided by $\epsilon$. When $\epsilon$ goes to zero, this becomes the derivative of $\lambda^k$ at $\lambda = 1$, which is exactly $k$.</p>
+
+<h2 id="the-invariant-subspace-problem">The Invariant Subspace Problem</h2>
+
+<h3 id="finite-dimensions">Finite Dimensions</h3>
+
+<p>Let us look back at what we did. Every decomposition in this note was built out of invariant subspaces, and to find the very first one we needed a single fact: every matrix has an eigenvector, that is, an invariant line. We got it from a root of the characteristic polynomial.</p>
+
+<p>This one fact, used over and over, already takes us quite far. Pick an eigenvector $q_1$ and use it as the first vector of a basis. Since $Aq_1 = \lambda_1 q_1$, the first column of $A$ in this basis is $(\lambda_1, 0, \cdots, 0)$. The $(n-1) \times (n-1)$ block in the lower right corner is again a matrix, so it has an eigenvector too, and we can repeat the same thing for it. After $n$ steps, $A$ is upper triangular<sup id="fnref:schur"><a href="#fn:schur" class="footnote" rel="footnote" role="doc-noteref">8</a></sup>. Being upper triangular says exactly that, for every $j$, the span of the first $j$ vectors of the basis is invariant. So we get a nested family of invariant subspaces of every dimension from $1$ to $n$, just like the ones inside a chain. We did not need anything other than finding one invariant line, $n$ times.</p>
+
+<p>So, over the complex numbers, “does $A$ have an invariant subspace other than zero and the whole space?” is not an interesting question in finite dimensions. The answer is always yes as soon as $n \geq 2$, and everything interesting is about how small the pieces can be and how they fit together.</p>
+
+<h3 id="infinite-dimensions">Infinite Dimensions</h3>
+
+<p>Now let us allow infinitely many coordinates. Our space is $\ell^2$, the space of sequences $x = (x_1, x_2, x_3, \cdots)$ of complex numbers with $\sum_j \lvert x_j \rvert^2 &lt; \infty$, and our operators are bounded linear maps on it<sup id="fnref:bounded"><a href="#fn:bounded" class="footnote" rel="footnote" role="doc-noteref">9</a></sup>. The definition of an invariant subspace stays the same, with one adjustment: we only consider <em>closed</em> subspaces, which are the ones that contain the limits of their convergent sequences.</p>
+
+<p>The first thing to ask is whether our starting point survives: does every operator still have an eigenvector? Remember that an invariant line is the same thing as the line of an eigenvector (if the line of $x$ is invariant, then $Ax$ must be a multiple of $x$), and that everything in this note was built on having one. In finite dimensions we got it from the characteristic polynomial, but now there is no determinant to give us one. So let us test the question on the simplest infinite dimensional operators that we can write down, which are the infinite versions of something we already know. Remember that in the coordinates of a chain, $N$ shifts a list of length $m$ to the left. There are two natural shifts on infinite lists, the <strong>left shift</strong> and the <strong>right shift</strong>:</p>
+
+\[\begin{aligned}
+L(x_1, x_2, x_3, \cdots) &amp;= (x_2, x_3, x_4, \cdots), \\
+R(x_1, x_2, x_3, \cdots) &amp;= (0, x_1, x_2, \cdots).
+\end{aligned}\]
+
+<p>On a finite list of length $m$ the two shifts are very similar. The left shift is our $N$, and the right shift, which sends $(c_1, \cdots, c_m)$ to $(0, c_1, \cdots, c_{m-1})$, is the same ladder run upwards. Both are a single chain, both have $0$ as their only eigenvalue, and each of them has exactly one invariant line. For the left shift this line is spanned by $(1, 0, \cdots, 0)$, the entry that falls off at the front. For the right shift it is spanned by $(0, \cdots, 0, 1)$, the entry that is pushed off at the end.</p>
+
+<p>On infinite lists, however, they behave very differently. The left shift suddenly has infinitely many eigenvalues, each with its own eigenvector! For any number $\lambda$ with $\lvert \lambda \rvert &lt; 1$, the sequence $x = (1, \lambda, \lambda^2, \cdots)$ is in $\ell^2$ and $Lx = \lambda x$. The right shift, on the other hand, has no eigenvector at all. To see this, suppose that $Rx = \lambda x$, that is,</p>
+
+\[(0, x_1, x_2, \cdots) = (\lambda x_1, \lambda x_2, \lambda x_3, \cdots).\]
+
+<p>If $\lambda = 0$, the left hand side must be zero, which means that $x = 0$. Otherwise, comparing the first entries gives $x_1 = 0$, then comparing the second entries gives $x_2 = x_1 / \lambda = 0$, and so on. In both cases $x = 0$. On a finite list the right shift had an eigenvector only because the list had an end, and the last entry had nowhere to go. An infinite list has no end, so nothing ever falls off.</p>
+
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 322" width="380" height="322" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="shift-eigenvector-title">
+<title id="shift-eigenvector-title">Shifting a geometric sequence to the left only rescales it; shifting it to the right leaves the first place empty.</title>
+<style>
+.shift-left { animation: shift-left 9s ease-in-out infinite; }
+.shift-right { animation: shift-right 9s ease-in-out infinite; }
+.shift-zero { animation: shift-zero 9s ease-in-out infinite; }
+@keyframes shift-left { 0%, 14% { transform: translateX(0); opacity: 1; } 46%, 86% { transform: translateX(-26px); opacity: 1; } 93% { transform: translateX(-26px); opacity: 0; } 94% { transform: translateX(0); opacity: 0; } 100% { transform: translateX(0); opacity: 1; } }
+@keyframes shift-right { 0%, 14% { transform: translateX(0); opacity: 1; } 46%, 86% { transform: translateX(26px); opacity: 1; } 93% { transform: translateX(26px); opacity: 0; } 94% { transform: translateX(0); opacity: 0; } 100% { transform: translateX(0); opacity: 1; } }
+@keyframes shift-zero { 0%, 40% { opacity: 0; } 50%, 86% { opacity: 1; } 93%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .shift-left { animation: none; transform: translateX(-26px); } .shift-right { animation: none; transform: translateX(26px); } .shift-zero { animation: none; } }
+</style>
+<linearGradient id="shift-fade" x1="0" x2="1" y1="0" y2="0"><stop offset="0" style="stop-color:var(--paper);stop-opacity:0" /><stop offset="1" style="stop-color:var(--paper);stop-opacity:1" /></linearGradient>
+<clipPath id="shift-clip-left"><rect x="46" y="32" width="312" height="109" /></clipPath>
+<g clip-path="url(#shift-clip-left)">
+<rect x="51.0" y="63.2" width="16" height="76.8" style="stroke:var(--rubric)" stroke-width="1.3" />
+<rect x="77.0" y="78.6" width="16" height="61.4" style="stroke:var(--rubric)" stroke-width="1.3" />
+<rect x="103.0" y="90.8" width="16" height="49.2" style="stroke:var(--rubric)" stroke-width="1.3" />
+<rect x="129.0" y="100.7" width="16" height="39.3" style="stroke:var(--rubric)" stroke-width="1.3" />
+<rect x="155.0" y="108.5" width="16" height="31.5" style="stroke:var(--rubric)" stroke-width="1.3" />
+<rect x="181.0" y="114.8" width="16" height="25.2" style="stroke:var(--rubric)" stroke-width="1.3" />
+<rect x="207.0" y="119.9" width="16" height="20.1" style="stroke:var(--rubric)" stroke-width="1.3" />
+<rect x="233.0" y="123.9" width="16" height="16.1" style="stroke:var(--rubric)" stroke-width="1.3" />
+<rect x="259.0" y="127.1" width="16" height="12.9" style="stroke:var(--rubric)" stroke-width="1.3" />
+<rect x="285.0" y="129.7" width="16" height="10.3" style="stroke:var(--rubric)" stroke-width="1.3" />
+<rect x="311.0" y="131.8" width="16" height="8.2" style="stroke:var(--rubric)" stroke-width="1.3" />
+<rect x="337.0" y="133.4" width="16" height="6.6" style="stroke:var(--rubric)" stroke-width="1.3" />
+<rect x="363.0" y="134.7" width="16" height="5.3" style="stroke:var(--rubric)" stroke-width="1.3" />
+<rect x="389.0" y="135.8" width="16" height="4.2" style="stroke:var(--rubric)" stroke-width="1.3" />
+<rect x="415.0" y="136.6" width="16" height="3.4" style="stroke:var(--rubric)" stroke-width="1.3" />
+<rect x="441.0" y="137.3" width="16" height="2.7" style="stroke:var(--rubric)" stroke-width="1.3" />
+<g class="shift-left">
+<rect x="51.0" y="44.0" width="16" height="96.0" style="fill:currentColor;fill-opacity:0.8" />
+<rect x="77.0" y="63.2" width="16" height="76.8" style="fill:currentColor;fill-opacity:0.8" />
+<rect x="103.0" y="78.6" width="16" height="61.4" style="fill:currentColor;fill-opacity:0.8" />
+<rect x="129.0" y="90.8" width="16" height="49.2" style="fill:currentColor;fill-opacity:0.8" />
+<rect x="155.0" y="100.7" width="16" height="39.3" style="fill:currentColor;fill-opacity:0.8" />
+<rect x="181.0" y="108.5" width="16" height="31.5" style="fill:currentColor;fill-opacity:0.8" />
+<rect x="207.0" y="114.8" width="16" height="25.2" style="fill:currentColor;fill-opacity:0.8" />
+<rect x="233.0" y="119.9" width="16" height="20.1" style="fill:currentColor;fill-opacity:0.8" />
+<rect x="259.0" y="123.9" width="16" height="16.1" style="fill:currentColor;fill-opacity:0.8" />
+<rect x="285.0" y="127.1" width="16" height="12.9" style="fill:currentColor;fill-opacity:0.8" />
+<rect x="311.0" y="129.7" width="16" height="10.3" style="fill:currentColor;fill-opacity:0.8" />
+<rect x="337.0" y="131.8" width="16" height="8.2" style="fill:currentColor;fill-opacity:0.8" />
+<rect x="363.0" y="133.4" width="16" height="6.6" style="fill:currentColor;fill-opacity:0.8" />
+<rect x="389.0" y="134.7" width="16" height="5.3" style="fill:currentColor;fill-opacity:0.8" />
+<rect x="415.0" y="135.8" width="16" height="4.2" style="fill:currentColor;fill-opacity:0.8" />
+<rect x="441.0" y="136.6" width="16" height="3.4" style="fill:currentColor;fill-opacity:0.8" />
+</g>
+<rect x="280" y="32" width="78" height="109" fill="url(#shift-fade)" />
+</g>
+<path d="M40 140 H358" style="stroke:var(--rule)" stroke-width="1" />
+<text x="40.0" y="22.0" text-anchor="start" font-size="15" font-style="italic" style="fill:var(--mute);stroke:none">the left shift</text>
+<clipPath id="shift-clip-right"><rect x="46" y="192" width="312" height="109" /></clipPath>
+<g clip-path="url(#shift-clip-right)">
+<rect x="51.0" y="204.0" width="16" height="96.0" style="stroke:var(--mute)" stroke-width="1" stroke-dasharray="3 3" />
+<rect x="77.0" y="223.2" width="16" height="76.8" style="stroke:var(--mute)" stroke-width="1" stroke-dasharray="3 3" />
+<rect x="103.0" y="238.6" width="16" height="61.4" style="stroke:var(--mute)" stroke-width="1" stroke-dasharray="3 3" />
+<rect x="129.0" y="250.8" width="16" height="49.2" style="stroke:var(--mute)" stroke-width="1" stroke-dasharray="3 3" />
+<rect x="155.0" y="260.7" width="16" height="39.3" style="stroke:var(--mute)" stroke-width="1" stroke-dasharray="3 3" />
+<rect x="181.0" y="268.5" width="16" height="31.5" style="stroke:var(--mute)" stroke-width="1" stroke-dasharray="3 3" />
+<rect x="207.0" y="274.8" width="16" height="25.2" style="stroke:var(--mute)" stroke-width="1" stroke-dasharray="3 3" />
+<rect x="233.0" y="279.9" width="16" height="20.1" style="stroke:var(--mute)" stroke-width="1" stroke-dasharray="3 3" />
+<rect x="259.0" y="283.9" width="16" height="16.1" style="stroke:var(--mute)" stroke-width="1" stroke-dasharray="3 3" />
+<rect x="285.0" y="287.1" width="16" height="12.9" style="stroke:var(--mute)" stroke-width="1" stroke-dasharray="3 3" />
+<rect x="311.0" y="289.7" width="16" height="10.3" style="stroke:var(--mute)" stroke-width="1" stroke-dasharray="3 3" />
+<rect x="337.0" y="291.8" width="16" height="8.2" style="stroke:var(--mute)" stroke-width="1" stroke-dasharray="3 3" />
+<rect x="363.0" y="293.4" width="16" height="6.6" style="stroke:var(--mute)" stroke-width="1" stroke-dasharray="3 3" />
+<rect x="389.0" y="294.7" width="16" height="5.3" style="stroke:var(--mute)" stroke-width="1" stroke-dasharray="3 3" />
+<rect x="415.0" y="295.8" width="16" height="4.2" style="stroke:var(--mute)" stroke-width="1" stroke-dasharray="3 3" />
+<rect x="441.0" y="296.6" width="16" height="3.4" style="stroke:var(--mute)" stroke-width="1" stroke-dasharray="3 3" />
+<g class="shift-right">
+<rect x="51.0" y="204.0" width="16" height="96.0" style="fill:currentColor;fill-opacity:0.8" />
+<rect x="77.0" y="223.2" width="16" height="76.8" style="fill:currentColor;fill-opacity:0.8" />
+<rect x="103.0" y="238.6" width="16" height="61.4" style="fill:currentColor;fill-opacity:0.8" />
+<rect x="129.0" y="250.8" width="16" height="49.2" style="fill:currentColor;fill-opacity:0.8" />
+<rect x="155.0" y="260.7" width="16" height="39.3" style="fill:currentColor;fill-opacity:0.8" />
+<rect x="181.0" y="268.5" width="16" height="31.5" style="fill:currentColor;fill-opacity:0.8" />
+<rect x="207.0" y="274.8" width="16" height="25.2" style="fill:currentColor;fill-opacity:0.8" />
+<rect x="233.0" y="279.9" width="16" height="20.1" style="fill:currentColor;fill-opacity:0.8" />
+<rect x="259.0" y="283.9" width="16" height="16.1" style="fill:currentColor;fill-opacity:0.8" />
+<rect x="285.0" y="287.1" width="16" height="12.9" style="fill:currentColor;fill-opacity:0.8" />
+<rect x="311.0" y="289.7" width="16" height="10.3" style="fill:currentColor;fill-opacity:0.8" />
+<rect x="337.0" y="291.8" width="16" height="8.2" style="fill:currentColor;fill-opacity:0.8" />
+<rect x="363.0" y="293.4" width="16" height="6.6" style="fill:currentColor;fill-opacity:0.8" />
+<rect x="389.0" y="294.7" width="16" height="5.3" style="fill:currentColor;fill-opacity:0.8" />
+<rect x="415.0" y="295.8" width="16" height="4.2" style="fill:currentColor;fill-opacity:0.8" />
+<rect x="441.0" y="296.6" width="16" height="3.4" style="fill:currentColor;fill-opacity:0.8" />
+</g>
+<rect x="280" y="192" width="78" height="109" fill="url(#shift-fade)" />
+</g>
+<path d="M40 300 H358" style="stroke:var(--rule)" stroke-width="1" />
+<text x="40.0" y="182.0" text-anchor="start" font-size="15" font-style="italic" style="fill:var(--mute);stroke:none">the right shift</text>
+<text x="59.0" y="293.0" text-anchor="middle" font-size="17" style="fill:var(--rubric);stroke:none" class="shift-zero">0</text>
+</svg>
+
+<figcaption>The two shifts acting on $(1, \lambda, \lambda^2, \cdots)$ with $\lambda = 0.8$. Top: after a shift to the left, every bar lands exactly in the outline of a bar that is $\lambda$ times shorter, so the result is $\lambda$ times the sequence we started with. This only works because the list never ends. Bottom: after a shift to the right the first place is empty, so the result cannot be a multiple of what we started with.</figcaption>
+</figure>
+
+<p>So the answer is no, and the first step of everything we did in this note can fail in infinite dimensions. The right shift has no eigenvector, which means that it has no invariant line. In fact, it has no finite dimensional invariant subspace of any size (other than zero), because on such a subspace it would act as a matrix, and a matrix always has an eigenvector. (The left shift shows that the opposite can happen too. On finite lists the two shifts were mirror images of each other. On infinite lists, one of them has too many eigenvectors and the other one has none.)</p>
+
+<p>But notice that the right shift still has invariant subspaces. Let $M_j$ be the set of sequences whose first $j$ entries are zero. It is a closed subspace, and shifting to the right keeps the first $j$ entries zero, so $M_j$ is invariant. This gives us</p>
+
+\[\ell^2 \supset M_1 \supset M_2 \supset M_3 \supset \cdots,\]
+
+<p>a nested family of invariant subspaces, just like the ones that we found inside a chain<sup id="fnref:beurling"><a href="#fn:beurling" class="footnote" rel="footnote" role="doc-noteref">10</a></sup>.</p>
+
+<p>So, in infinite dimensions, we should stop asking for eigenvectors and instead ask:</p>
+
+<p><strong>Does every bounded linear operator on $\ell^2$ even have a closed invariant subspace other than zero and the whole space?</strong></p>
+
+<p>This is the <strong>invariant subspace problem</strong><sup id="fnref:banach"><a href="#fn:banach" class="footnote" rel="footnote" role="doc-noteref">11</a></sup>. Think about what each answer would mean. Everything that we did in this note, the eigen decomposition, the chains, the triangular form, started by finding one invariant subspace and then repeating. If the answer is yes, then every operator on $\ell^2$, no matter how wild, has at least one part that can be studied on its own, and there is a first step to build on. If the answer is no, then there is an operator that cannot be taken apart at all. In finite dimensions there is always some vector, an eigenvector, that stays on its own line. An operator with no invariant subspace would be one where every non-zero vector behaves like the top of a chain that never ends: keep applying the operator, and the combinations of the vectors that you get come arbitrarily close to every vector of the space. Such an operator would be a single piece.</p>
+
+<p>Here is what is known:</p>
+
+<ul>
+  <li>For <strong>compact operators</strong> the answer is yes (<a href="https://doi.org/10.2307/1969637">Aronszajn and Smith, 1954</a>). These are the operators that can be approximated arbitrarily well by operators with a finite dimensional range, which makes them the closest relatives of matrices. The same holds for any operator that commutes with a non-zero compact operator (<a href="https://doi.org/10.1007/BF01080698">Lomonosov, 1973</a>).</li>
+  <li>On some other infinite dimensional spaces (Banach spaces), the answer is no (<a href="https://doi.org/10.1007/BF02392260">Enflo, 1987</a>; <a href="https://doi.org/10.1112/blms/16.4.337">Read, 1984</a>).</li>
+  <li>For $\ell^2$ itself the problem is open. Two preprints from 2023 claimed a positive answer, but as of this writing neither of them has been confirmed<sup id="fnref:open"><a href="#fn:open" class="footnote" rel="footnote" role="doc-noteref">12</a></sup>.</li>
+</ul>
+
+<h3 id="a-dynamical-reading">A Dynamical Reading</h3>
+
+<p>All of this has a natural meaning in the language of dynamical systems. Think of $A$ as one step of a linear system, $x_{k+1} = A x_k$. An invariant subspace is then a set of states that the system never leaves: a smaller system living inside the big one. An operator with no invariant subspace would be a system with no smaller system inside it, of any size.</p>
+
+<p>The same idea applies to nonlinear systems. Given a system $s_{k+1} = F(s_k)$, we stop following the state and follow functions of the state, or measurements, instead. The <strong>Koopman operator</strong> $K$ sends a function $g$ to $g \circ F$, which is the value of $g$ one step later. $K$ is always linear, but the price is that it acts on a space of functions, which is infinite dimensional. Its invariant subspaces are the families of measurements that are closed under time: their values one step later are linear combinations of their current values. For a finite family $\phi_1, \cdots, \phi_d$ this is our equation once more, $K\Phi = \Phi B$, and it means that the nonlinear system looks exactly linear through these features<sup id="fnref:koopman"><a href="#fn:koopman" class="footnote" rel="footnote" role="doc-noteref">13</a></sup>.</p>
+
+<p>Such a family may contain smaller families of the same kind. In finite dimensions, the smallest ones are always single eigenvectors: one measurement that is just multiplied by a number at each step. The invariant subspace problem asks whether this is still true in infinite dimensions, or whether there can be infinitely many measurements that evolve linearly as a whole, but are so entangled that no smaller part of them evolves linearly by itself. Remarkably, a single simple system decides the question. Take the unit disk of the complex plane, $\lvert s \rvert &lt; 1$, and the map</p>
+
+\[F(s) = \frac{s + 1/2}{1 + s/2},\]
+
+<p>under which every point of the disk simply drifts to $1$. The Koopman operator of this system contains a copy of every bounded operator on $\ell^2$. So the invariant subspace problem has a positive answer if and only if no such entangled family exists for this one system<sup id="fnref:universal"><a href="#fn:universal" class="footnote" rel="footnote" role="doc-noteref">14</a></sup>. Unfortunately, this does not make the problem any easier. All of the difficulty has just moved into the space of measurements.</p>
+
+<div class="footnotes" role="doc-endnotes">
+  <ol>
+    <li id="fn:operator">
+      <p>I use $A$ for both the linear operator $A: V \to V$ and its matrix in the standard basis. It is important not to conflate the two. The operator is a function on $V$, and its matrix depends on the basis that we choose for $V$. Usually $V = \mathbb{R}^n$ or $\mathbb{C}^n$ and we use the standard basis. <a href="#fnref:operator" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+    </li>
+    <li id="fn:jordan">
+      <p>What I refer to as the Jordan decomposition is more commonly known as the Jordan normal form or the Jordan canonical form (see <a href="https://en.wikipedia.org/wiki/Jordan_normal_form">this</a>). Using the Jordan normal form $J$ of a matrix $A$, we can write $A = PJP^{-1}$, which is very similar (in spirit) to the eigen decomposition of diagonalizable matrices. For this reason, I decided to call it the Jordan decomposition. <a href="#fnref:jordan" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+    </li>
+    <li id="fn:axler">
+      <p>This is usually proved with determinants, as we did here. For a proof that does not use them, see S. Axler, <a href="https://linear.axler.net/">Linear Algebra Done Right</a>. <a href="#fnref:axler" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+    </li>
+    <li id="fn:rare">
+      <p>Non-diagonalizable matrices are rare: the matrices that are not diagonalizable over the complex numbers form a set of measure zero, so a matrix whose entries are drawn from a continuous distribution is almost surely diagonalizable. But this is less comforting than it sounds, because being <em>close</em> to a non-diagonalizable matrix already causes trouble. For $A_\epsilon$, the two eigenvectors are almost parallel when $\epsilon$ is small, and the condition number of $Q = [q_1 \mid q_2]$ is about $2 / \epsilon$. Any computation that goes through $Q^{-1}$ becomes very sensitive to small errors. <a href="#fnref:rare" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+    </li>
+    <li id="fn:coordinates">
+      <p>In coordinates the same thing looks different, which can be confusing. If $x = c_1 v_1 + \cdots + c_m v_m$, the coordinate of $Ax$ on rung $j$ is $\lambda c_j + c_{j+1}$: every rung receives from the rung above it. The top coordinate receives nothing and is simply multiplied by $\lambda$. This does not make $v_m$ an eigenvector, because $v_m$ still sends a copy of itself to the rung below. <a href="#fnref:coordinates" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+    </li>
+    <li id="fn:nested">
+      <p>Here is the full argument. A subspace is invariant under $A$ exactly when it is invariant under $N = A - \lambda I$. Take a non-zero invariant subspace inside the span of the chain, and among its vectors pick one whose highest rung, $v_j$, is as high as possible. Applying $N$ to it repeatedly gives vectors whose highest rungs are $v_{j-1}, \cdots, v_1$, and from all of these together we can recover each of $v_1, \cdots, v_j$. So the subspace contains $\mathrm{span}\{v_1, \cdots, v_j\}$, and by the choice of $j$ it cannot contain anything more. <a href="#fnref:nested" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+    </li>
+    <li id="fn:bonus">
+      <p>Any two solutions of $(A - \lambda I)x = v_j$ differ by a vector of the eigenspace. So this happens exactly when the geometric multiplicity of $\lambda$ is larger than one, that is, when $\lambda$ has more than one chain. Climbing up from the bottom then needs care, because not every eigenvector can be climbed from. It is safer to work from the top down: the number of chains of length at least $k$ is $\dim \ker (A - \lambda I)^k - \dim \ker (A - \lambda I)^{k-1}$, so we can start from the vectors that need the largest number of applications of $A - \lambda I$ to reach zero, walk down from them, and then repeat one level lower with new vectors. At each level $k$, the vectors that we pick, together with the chain vectors that are already on that level, must be independent modulo $\ker (A - \lambda I)^{k-1}$. <a href="#fnref:bonus" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+    </li>
+    <li id="fn:schur">
+      <p>This is 5.47 in Axler’s book. <a href="#fnref:schur" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+    </li>
+    <li id="fn:bounded">
+      <p>Bounded means that there is a constant $c$ such that $\lVert Ax \rVert \leq c \lVert x \rVert$ for every $x$. In finite dimensions every linear map is bounded, so we never had to mention it. Both of the shifts below are bounded with $c = 1$. <a href="#fnref:bounded" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+    </li>
+    <li id="fn:beurling">
+      <p>The right shift has many more invariant subspaces than these. A theorem of Beurling describes all of them, and its statement needs complex analysis (see <a href="https://en.wikipedia.org/wiki/Beurling%E2%80%93Lax_theorem">this</a>). The original paper is A. Beurling, <a href="https://doi.org/10.1007/BF02395019">On two problems concerning linear transformations in Hilbert space</a>, Acta Mathematica 81. <a href="#fnref:beurling" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+    </li>
+    <li id="fn:banach">
+      <p>The problem is usually stated for complex Banach spaces in general (see <a href="https://en.wikipedia.org/wiki/Invariant_subspace_problem">this</a>). Here $\ell^2$ stands for a separable infinite dimensional Hilbert space, which is the best known case that is still open. <a href="#fnref:banach" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+    </li>
+    <li id="fn:open">
+      <p><a href="https://arxiv.org/abs/2305.15442">arXiv:2305.15442</a> by Enflo and <a href="https://arxiv.org/abs/2307.08176">arXiv:2307.08176</a> by Neville. For a recent survey, see Chalendar and Partington, <a href="https://arxiv.org/abs/2507.21834">Recent perspectives on the invariant subspace problem</a>. These are all above my pay grade. <a href="#fnref:open" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+    </li>
+    <li id="fn:koopman">
+      <p>The operator goes back to B. O. Koopman, <a href="https://doi.org/10.1073/pnas.17.5.315">Hamiltonian systems and transformation in Hilbert space</a>, PNAS 17 (1931). For the methods, of which dynamic mode decomposition is the best known, see Brunton, Budišić, Kaiser and Kutz, <a href="https://doi.org/10.1137/21M1401243">Modern Koopman theory for dynamical systems</a>, SIAM Review 64 (2022). <a href="#fnref:koopman" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+    </li>
+    <li id="fn:universal">
+      <p>Here the measurements are the functions $a_0 + a_1 s + a_2 s^2 + \cdots$ whose coefficients are in $\ell^2$. Precisely, for every bounded operator $T$ on $\ell^2$ there are a closed invariant subspace of $K$ and a number $c \neq 0$ such that $K - I$ on this subspace is $cT$ in different coordinates. This is due to Nordgren, Rosenthal and Wintrobe, <a href="https://doi.org/10.1016/0022-1236%2887%2990071-1">Invertible composition operators on $H^p$</a>, Journal of Functional Analysis 73 (1987). See also Section 3 of the survey by Chalendar and Partington. <a href="#fnref:universal" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+    </li>
+  </ol>
+</div>]]></content><author><name></name></author><category term="blog" /><category term="Linear-Algebra" /><category term="Operator-Theory" /><summary type="html"><![CDATA[Eigenvectors, Jordan chains, and the invariant subspace problem.]]></summary></entry><entry><title type="html">Variational Inference</title><link href="https://conflictednerd.github.io/blog/2023/Variational-Inference/" rel="alternate" type="text/html" title="Variational Inference" /><published>2023-03-07T01:19:15+00:00</published><updated>2023-03-07T01:19:15+00:00</updated><id>https://conflictednerd.github.io/blog/2023/Variational-Inference</id><content type="html" xml:base="https://conflictednerd.github.io/blog/2023/Variational-Inference/"><![CDATA[<h2 id="preliminaries">Preliminaries</h2>
 <p>It is usually the case that we have a dataset $\mathcal{D} = \{x_1, \cdots, x_N \}$ and a parametrized family of distributions $p_\theta (x)$. We would like to find the parameters that best describe the data. This is typically done using maximum likelihood estimation (MLE). In this method, the optimal parameters are those that maximize the log likelihood of the data. Mathematically speaking,</p>
 
 \[\hat{\theta}_\mathrm{MLE} = \arg\max_\theta \frac{1}{N}\sum_{i=1}^{N}\log p_{\theta}(x_i).\]

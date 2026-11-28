@@ -26,8 +26,10 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..600;1,400..600&amp;display=swap">
     <link rel="stylesheet" href="/assets/book/book.css?56d34df6d9664f16ea894a3e9075825b">
     
-      <link rel="stylesheet" href="/assets/book/prose.css?a22940e3f67b605e7d60f99775763eba">
+      <link rel="stylesheet" href="/assets/book/prose.css?b4162d80674a8cc6eb6caf99f4445d58">
     
+    
+    <script defer src="/assets/book/book.js?c972c73bfa9524d881a62458ae55df46"></script>
     
       <script>
         window.MathJax = {
@@ -105,7 +107,7 @@
   <article class="sec" data-title="In Praise of Einsum">
     <div class="body">
       
-        <nav class="mn note doc-toc" aria-label="Contents">
+        <nav class="note doc-toc" aria-label="Contents">
           <span class="sc">Contents</span>
           <ul id="toc" class="section-nav">
 <li class="toc-entry toc-h2"><a href="#where">Where?</a></li>
@@ -220,6 +222,8 @@ When we have multi-dimensional tensors and we want to compute their sum over an 
 <p>Which means that the first element in the output batch, <code class="language-plaintext highlighter-rouge">C[0]</code>, is the matrix product of <code class="language-plaintext highlighter-rouge">A[0]</code> and <code class="language-plaintext highlighter-rouge">B[0]</code>.
 We can similarly add a batch dimension to any of the other examples. There is also one nice trick when we have more than one batch dimension. We can write  <code class="language-plaintext highlighter-rouge">np.einsum('...ij, ...ji -&gt; ...ik', A, B)</code> to avoid explicitly writing all batch dimensions that proceed the last two dimensions, over which we want to perform the multiplication.</p>
 
+        
+        
       </div>
     </div>
   </article>
@@ -251,6 +255,5 @@ We can similarly add a batch dimension to any of the other examples. There is al
 </footer>
 
     </div>
-    <script defer src="/assets/book/book.js?0f725d8df028905aca7571d0459ee20a"></script>
   </body>
 </html>

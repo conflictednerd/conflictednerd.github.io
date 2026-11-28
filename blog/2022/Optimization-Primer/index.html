@@ -26,8 +26,10 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..600;1,400..600&amp;display=swap">
     <link rel="stylesheet" href="/assets/book/book.css?56d34df6d9664f16ea894a3e9075825b">
     
-      <link rel="stylesheet" href="/assets/book/prose.css?a22940e3f67b605e7d60f99775763eba">
+      <link rel="stylesheet" href="/assets/book/prose.css?b4162d80674a8cc6eb6caf99f4445d58">
     
+    
+    <script defer src="/assets/book/book.js?c972c73bfa9524d881a62458ae55df46"></script>
     
       <script>
         window.MathJax = {
@@ -103,7 +105,7 @@
   <article class="sec" data-title="Optimization Primer">
     <div class="body">
       
-        <nav class="mn note doc-toc" aria-label="Contents">
+        <nav class="note doc-toc" aria-label="Contents">
           <span class="sc">Contents</span>
           <ul id="toc" class="section-nav">
 <li class="toc-entry toc-h1">
@@ -737,6 +739,8 @@ To further illustrate this, look at the example plotted in the beginning of this
 
 <p><strong>An Aside:</strong> One thing to note here is that <u>we are not limited to linear and quadratic models</u>. As long as we can minimize the model with the trust-region method, we are good to go! So based on the geometry of $f$, if we think that say, a sinusoidal function can better locally approximate it, we can use it as our model. Or if the number of variables, $n$, is too large, we may constrain $H$ to be a rank $1$ matrix or $g$ to be a sparse vector, thus reducing the number of parameters of the model.</p>
 
+        
+        
       </div>
     </div>
   </article>
@@ -768,6 +772,5 @@ To further illustrate this, look at the example plotted in the beginning of this
 </footer>
 
     </div>
-    <script defer src="/assets/book/book.js?0f725d8df028905aca7571d0459ee20a"></script>
   </body>
 </html>

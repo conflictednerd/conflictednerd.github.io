@@ -44,45 +44,29 @@
   text-decoration: none;
 }
 
-/* Contents: a plain list in the margin, sticky on wide screens and placed before the text on narrow ones */
+/* Contents: the main sections in one line above the text (the margin is kept for notes) */
 .doc-toc {
-  position: sticky;
-  top: calc(var(--head) + 24px);
+  margin-bottom: 1.8em;
 }
 .doc-toc .sc {
-  display: block;
-  margin-bottom: 6px;
+  margin-right: 0.8em;
 }
 .doc-toc ul {
-  margin: 0;
+  display: inline;
   padding: 0;
-  list-style: none;
+}
+.doc-toc li {
+  display: inline-block;
+  margin-right: 1.2em;
 }
 .doc-toc ul ul {
-  padding-left: 1em;
-}
-.doc-toc ul ul ul {
   display: none;
 }
 .doc-toc a {
-  display: block;
-  padding: 2px 0;
-  font-style: normal;
   text-decoration: none;
 }
-.doc-toc ul ul a {
-  font-style: italic;
-}
-@media (max-width: 880px) {
-  .doc-toc {
-    position: static;
-    margin-bottom: 28px;
-    padding-bottom: 16px;
-    border-bottom: 1px solid var(--rule);
-  }
-}
 
-/* Text: even spacing between blocks; a long inline equation scrolls inside its paragraph instead of widening the page */
+/* Text: even spacing between blocks */
 .article > * {
   margin-top: 0;
   margin-bottom: 0;
@@ -93,11 +77,38 @@
 .article strong {
   font-weight: 600;
 }
-.article p,
-.article ul,
-.article ol {
-  overflow-x: auto;
-  overflow-y: hidden;
+
+/* Margin notes. Footnotes are written in Markdown as usual ([^name]). book.js copies each one into the
+   margin beside the place where it is cited. Wide screens show these copies and hide the list at the
+   end of the note; narrow screens, which have no margin, show the list and hide the copies. */
+.sidenote {
+  font-style: normal;
+}
+.article sup {
+  line-height: 0; /* a citation number must not push its line down */
+}
+.sidenote p {
+  display: inline;
+}
+.sidenote .reversefootnote {
+  display: none;
+}
+@media (min-width: 881px) {
+  .has-sidenotes .footnotes {
+    display: none;
+  }
+}
+@media (max-width: 880px) {
+  .sidenote {
+    display: none;
+  }
+  /* a long inline equation scrolls inside its paragraph instead of widening the page */
+  .article p,
+  .article ul,
+  .article ol {
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
 }
 
 /* Headings: h1 opens a part (one note uses it), h2 a section, h3 a subsection, h4 a run of paragraphs */
@@ -146,6 +157,9 @@
 .article li > ul,
 .article li > ol {
   margin-top: 0.35em;
+}
+.article li > p + p {
+  margin-top: 0.7em;
 }
 .article li::marker {
   color: var(--mute);
@@ -203,6 +217,22 @@
   filter: var(--diagram-filter);
 }
 
+/* Drawn figures (inline SVG from _includes/figures): they use the page's own colours, so they follow the theme */
+.article figure {
+  margin: 1.5em 0;
+  text-align: center;
+}
+.article figure svg {
+  max-width: 100%;
+  height: auto;
+}
+.article figcaption {
+  max-width: 30em;
+  margin: 0.3em auto 0;
+  font-size: 0.86em;
+  color: var(--mute);
+}
+
 /* Two plots set side by side with an inline zoom (Optimization Primer) */
 .article p:has(> img + img) {
   display: flex;
@@ -229,6 +259,7 @@
 
 /* End of a note: previous, next, all notes */
 .doc-end {
+  clear: both;
   display: flex;
   flex-wrap: wrap;
   gap: 6px 40px;
@@ -247,4 +278,18 @@
 }
 .doc-end .all {
   margin-left: auto;
+}
+
+/* Footnotes at the end of a note (see also: margin notes, above) */
+.article .footnotes {
+  margin-top: 2.4em;
+  padding-top: 1em;
+  border-top: 1px solid var(--rule);
+  font-size: 0.86em;
+  color: var(--mute);
+}
+.article a.footnote,
+.article a.reversefootnote {
+  text-decoration: none;
+  color: var(--rubric);
 }
